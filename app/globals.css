@@ -51,10 +51,72 @@ button {
 }
 
 .promo-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
   background: var(--brand-red);
   color: #fff;
   padding: 12px 20px 10px;
   border-bottom: 3px solid var(--brand-red-dark);
+}
+
+.header-copy {
+  min-width: 0;
+}
+
+.year-selector {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.year-selector a {
+  padding: 6px 9px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.year-selector a + a {
+  border-left: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.year-selector a[aria-current="page"] {
+  background: #fff;
+  color: var(--coffee);
+}
+
+.year-selector a:focus-visible {
+  outline: 2px solid #ffd466;
+  outline-offset: -3px;
+}
+
+.tab-btn:disabled,
+.segmented-control button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.card-pending {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.4;
+  padding-top: 3px;
+}
+
+@media (max-width: 600px) {
+  .promo-header {
+    flex-wrap: wrap;
+  }
+
+  .year-selector {
+    margin-left: auto;
+  }
 }
 
 .promo-header h1 {

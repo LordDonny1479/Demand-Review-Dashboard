@@ -164,11 +164,11 @@ def verify_promos(rows, totals, label):
             check_rounded(actual[annual], sum(expected[period]), f"{label} promo parent {key}/{annual}")
 
 
-def compare_baseline(previous, refreshed):
+def compare_baseline(previous, refreshed, target_comparison="mom"):
     checked = 0
     for mode in ("blended", "separate"):
         old = previous["RAW"]["comparisons"]["yoy"]["modes"][mode]
-        new = refreshed["RAW"]["comparisons"]["mom"]["modes"][mode]
+        new = refreshed["RAW"]["comparisons"][target_comparison]["modes"][mode]
         for section in ("sales", "inventory"):
             a = old if section == "sales" else old["inventory"]
             b = new if section == "sales" else new["inventory"]
@@ -179,7 +179,7 @@ def compare_baseline(previous, refreshed):
                 before = {key_fn(r): (*r["m26"], r["fy26"]) for r in a[kind] if kind != "rollup_grp" or not r.get("is_retailer")}
                 after = {key_fn(r): (*r["m25"], r["fy25"]) for r in b[kind] if kind != "rollup_grp" or not r.get("is_retailer")}
                 for key in before.keys() | after.keys():
-                    check(before.get(key, (0,) * 13) == after.get(key, (0,) * 13), f"September baseline {mode}/{section}/{kind}/{key}")
+                    check(before.get(key, (0,) * 13) == after.get(key, (0,) * 13), f"Preserved baseline {mode}/{section}/{kind}/{key}")
                     checked += 1
     return checked
 
@@ -187,11 +187,14 @@ def compare_baseline(previous, refreshed):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--before", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=ROOT / "data" / "refresh-audit-2026-10-02.json")
+    parser.add_argument("--year", type=int, choices=(2026, 2027), default=2026)
+    parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--before-html", type=Path)
     parser.add_argument("--after-html", type=Path)
     args = parser.parse_args()
-    current = json.loads((ROOT / "public/data/promo-dashboard-data.json").read_text(encoding="utf-8"))
+    paths = mapping.output_paths(args.year)
+    configs = mapping.COMPARISON_CONFIGS_BY_YEAR[args.year]
+    current = json.loads(paths["public"].read_text(encoding="utf-8"))
     previous = json.loads(args.before.read_text(encoding="utf-8"))
     if args.before_html:
         verify_archive(args.before_html, previous)
@@ -201,26 +204,26 @@ def main():
     products, item_by_id, pack_groups = mapping.load_products()
     raw_by_source = {}
     source_metadata = []
-    for path in sorted({sheet["workbook"] for cfg in mapping.COMPARISON_CONFIGS.values() for sheet in cfg["sheets"]}):
+    for path in sorted({sheet["workbook"] for cfg in configs.values() for sheet in cfg["sheets"]}):
         workbook = load_workbook(path, data_only=True, read_only=True)
         sheet = workbook["Rebates"]
         header = next(sheet.iter_rows(min_row=6, max_row=6, values_only=True))
-        check(header[2] == "Execution Start" and header[3] == "TLS Ship Start", f"{path.name} timing headers")
-        check(header[7] == "Promo ID" and header[35] == "Fcst Inc Cases", f"{path.name} promo/volume headers")
-        raw_by_source[path.name] = {index: row for index, row in enumerate(sheet.iter_rows(min_row=7, values_only=True), 7) if any(v is not None for v in row)}
+        check(all(name in header for name in ("Execution Start", "Execution End", "TLS Ship Start", "Promo ID", "Product ID", "Fcst Inc Cases")), f"{path.name} required headers")
+        raw_by_source[path.name] = {index: dict(zip(header, row)) for index, row in enumerate(sheet.iter_rows(min_row=7, values_only=True), 7) if any(v is not None for v in row)}
         source_metadata.append({"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "nonempty_rows": len(raw_by_source[path.name])})
         workbook.close()
     # Reuse the approved mapping rules only; arithmetic and aggregation below are independent.
     mapping_rows = []
-    for cfg in mapping.COMPARISON_CONFIGS.values():
+    for cfg in configs.values():
         mapping_rows.extend(mapping.raw_demand_rows(item_by_id, pack_groups, cfg["sheets"]))
-    base_lookup = mapping.build_base_pack_lookup(products, mapping_rows)
+    conversion_rows = mapping_rows if args.year == 2026 else [row for cfg in mapping.COMPARISON_CONFIGS.values() for row in mapping.raw_demand_rows(item_by_id, pack_groups, cfg["sheets"])]
+    base_lookup = mapping.build_base_pack_lookup(products, conversion_rows)
     mapped = {(row["source_workbook"], row["source_row"]): row for row in mapping_rows}
     report = {"sources": source_metadata, "comparisons": {}, "spot_checks": []}
-    for comparison, cfg in mapping.COMPARISON_CONFIGS.items():
-        sales = read_csv(ROOT / "data" / f"promo-{comparison}-detail.csv")
-        inventory = read_csv(ROOT / "data" / f"promo-{comparison}-inventory-detail.csv")
-        excluded = read_csv(ROOT / "data" / f"promo-{comparison}-excluded-rows.csv")
+    for comparison, cfg in configs.items():
+        sales = read_csv(paths["folder"] / f"promo-{comparison}-detail.csv")
+        inventory = read_csv(paths["folder"] / f"promo-{comparison}-inventory-detail.csv")
+        excluded = read_csv(paths["folder"] / f"promo-{comparison}-excluded-rows.csv")
         included = {(row["source_workbook"], int(row["source_row"])) for row in sales}
         excluded_keys = {(row["source_workbook"], int(row["source_row"])) for row in excluded}
         expected_included = set()
@@ -229,12 +232,12 @@ def main():
         for source, index in all_keys:
             raw = raw_by_source[source][index]
             rec = mapped[(source, index)]
-            banner = market_map.get(mapping.clean(raw[0]))
-            quantity = mapping.number(raw[35])
+            banner = market_map.get(mapping.clean(raw["Market"]))
+            quantity = mapping.number(raw["Fcst Inc Cases"])
             allowed_statuses = {"Closed", "Committed"} if rec["year"] == 2025 else {"Closed", "Committed", "Planned"}
-            valid = mapping.clean(raw[9]) in allowed_statuses and quantity > 0 and banner and banner != "Canada"
+            valid = mapping.clean(raw["Promo Status"]) in allowed_statuses and quantity > 0 and banner and banner != "Canada"
             product = rec["product_record"]
-            valid = valid and product and (product.get("pack") or product.get("is_unspecified_pack")) and raw[2] and raw[5]
+            valid = valid and product and (product.get("pack") or product.get("is_unspecified_pack")) and raw["Execution Start"] and raw["Execution End"]
             if valid:
                 expected_included.add((source, index))
         check(included == expected_included, f"{comparison} inclusion filters match raw")
@@ -267,10 +270,10 @@ def main():
                 rec = mapped[source_key]
                 raw = raw_by_source[source_key[0]][source_key[1]]
                 check(detail["period"] == period_by_source[source_key[0]], f"{comparison} {source_key} period")
-                check(detail["banner"] == market_map.get(mapping.clean(raw[0])), f"{comparison} {source_key} banner")
-                for field, col in [("product_id", 23), ("product", 24), ("promo_id", 7), ("promo_status", 9)]:
-                    check(detail[field] == mapping.clean(raw[col]), f"{comparison} {source_key} {field}")
-                quantity = mapping.number(raw[35])
+                check(detail["banner"] == market_map.get(mapping.clean(raw["Market"])), f"{comparison} {source_key} banner")
+                for field, column in [("product_id", "Product ID"), ("product", "Product"), ("promo_id", "Promo ID"), ("promo_status", "Promo Status")]:
+                    check(detail[field] == mapping.clean(raw[column]), f"{comparison} {source_key} {field}")
+                quantity = mapping.number(raw["Fcst Inc Cases"])
                 check(abs(float(detail["source_fcst_inc_cases"]) - quantity) < 0.000001, f"{source_key} raw incremental cases")
                 conversion = mapping.conversion_for_row(rec, base_lookup)
                 if detail["data_mode"] == "separate":
@@ -347,24 +350,33 @@ def main():
         for retailer in ("Walmart", "Canadian Tire", "Amazon", "Costco"):
             row = next(r for r in current["RAW"]["comparisons"][comparison]["modes"]["blended"]["retailer_totals"] if r["label"] == retailer)
             report["spot_checks"].append({"comparison": comparison, "retailer": retailer, "base_cases": row["fy25"], "current_cases": row["fy26"], "change": row["fy26"] - row["fy25"], "current_months": row["m26"]})
-    report["baseline_vectors_checked"] = compare_baseline(previous, current)
-    check(json.loads((ROOT / "data/promo-yoy-dashboard.json").read_text(encoding="utf-8")) == current["RAW"], "generated YoY JSON matches public payload")
-    check(json.loads((ROOT / "data/promo-mom-dashboard.json").read_text(encoding="utf-8")) == current["RAW"]["comparisons"]["mom"], "generated MoM JSON matches public payload")
-    check(json.loads((ROOT / "data/dashboard-summary.json").read_text(encoding="utf-8")) == current["META"], "summary matches public payload")
-    for comparison in ("yoy", "mom"):
+    report["baseline_vectors_checked"] = compare_baseline(previous, current, "mom" if args.year == 2026 else "yoy")
+    check(json.loads(paths["dashboard"].read_text(encoding="utf-8")) == current["RAW"], "generated YoY JSON matches public payload")
+    check(json.loads(paths["mom_dashboard"].read_text(encoding="utf-8")) == current["RAW"]["comparisons"]["mom"], "generated MoM JSON matches public payload")
+    check(json.loads(paths["summary"].read_text(encoding="utf-8")) == current["META"], "summary matches public payload")
+    if args.year == 2027:
+        mom = current["RAW"]["comparisons"]["mom"]
+        check(mom["available"] is False and mom["modes"] == {}, "First-pull MoM unavailable, not zero-valued")
+    for comparison in configs:
         check(current["META"]["comparisons"][comparison]["unconverted_display_products"] == 0, f"{comparison} all displays converted")
-    prior_conversion_file = args.before.parent / "september-conversions-before.csv"
+    prior_conversion_file = args.before.parent / "october-conversions-before.csv"
     if prior_conversion_file.exists():
         prior_conversions = read_csv(prior_conversion_file)
-        new_conversions = read_csv(ROOT / "data/display-conversion-audit.csv")
+        new_conversions = read_csv(paths["displays"])
         key = lambda r: (r["product_id"], r["product"], r["blended_mpg"], r["separate_mpg"])
         before = {key(r): (r["cases_per_display"], r["blended_product_group"]) for r in prior_conversions}
         after = {key(r): (r["cases_per_display"], r["blended_product_group"]) for r in new_conversions}
         for common in before.keys() & after.keys():
             check(before[common] == after[common], f"approved conversion unchanged {common}")
         report["existing_display_components_unchanged"] = len(before.keys() & after.keys())
-    for original, copied in [("EXCEXP_TLS_000JJKSJR_ExcelExport.xlsx", mapping.OCTOBER_2026_XLSX), ("EXCEXP_TLS_000JJKSK3_ExcelExport.xlsx", mapping.YOY_2025_XLSX)]:
-        check(hashlib.sha256((Path.home() / "Downloads" / original).read_bytes()).digest() == hashlib.sha256(copied.read_bytes()).digest(), f"{original} raw copy unchanged")
+    originals = [
+        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLEODF_ExcelExport.xlsx", mapping.NOVEMBER_2026_XLSX),
+        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLEODW_ExcelExport.xlsx", mapping.YOY_2025_XLSX),
+        (Path.home() / "Downloads/ExcelExport0.xlsx", mapping.NOVEMBER_2027_XLSX),
+    ]
+    for original, copied in originals:
+        check(hashlib.sha256(original.read_bytes()).digest() == hashlib.sha256(copied.read_bytes()).digest(), f"{original.name} raw copy unchanged")
+    report["dashboard_year"] = args.year
     report.update({"checks": dict(COUNTS), "rounding_boundaries": dict(ROUNDING_BOUNDARIES), "errors": ERRORS, "result": "PASS" if not ERRORS else "FAIL"})
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")

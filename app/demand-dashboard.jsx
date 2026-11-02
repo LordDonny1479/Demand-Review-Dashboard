@@ -407,7 +407,7 @@ function attachPromoRows(rows, promoLookups, layout, fixedBanner = null) {
   return result;
 }
 
-export default function DemandDashboard() {
+export default function DemandDashboard({ dashboardYear = 2026 }) {
   const [dashboardData, setDashboardData] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [activeTab, setActiveTab] = useState(YOY_RETAILER_TAB);
@@ -420,11 +420,13 @@ export default function DemandDashboard() {
   const [hideZeroChanges, setHideZeroChanges] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState(() => new Set());
   const { META, MONTHS, RAW } = dashboardData || EMPTY_DASHBOARD;
+  const dataUrl = dashboardYear === 2027 ? "/data/promo-dashboard-data-2027.json" : DASHBOARD_DATA_URL;
   const dataMode = blendDisplays ? "blended" : "separate";
   const activeComparisonKey = comparisonKeyForTab(activeTab, RAW, retailerComparisonKey);
   const activeComparison = RAW.comparisons?.[activeComparisonKey] || RAW;
   const yoyComparison = RAW.comparisons?.yoy || RAW;
-  const momComparison = RAW.comparisons?.mom || RAW;
+  const momComparison = RAW.comparisons?.mom || {};
+  const momAvailable = Boolean(RAW.comparisons?.mom) && momComparison.available !== false;
   const activeData = activeComparison.modes?.[dataMode] || EMPTY_MODE;
   const yoyData = yoyComparison.modes?.[dataMode] || EMPTY_MODE;
   const momData = momComparison.modes?.[dataMode] || EMPTY_MODE;
@@ -454,7 +456,9 @@ export default function DemandDashboard() {
   useEffect(() => {
     let alive = true;
 
-    fetch(DASHBOARD_DATA_URL)
+    setLoadError(null);
+    setDashboardData(null);
+    fetch(dataUrl)
       .then((response) => {
         if (!response.ok) throw new Error(`Data request failed: ${response.status}`);
         return response.json();
@@ -469,7 +473,7 @@ export default function DemandDashboard() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [dataUrl]);
 
   const tabs = useMemo(
     () => [
@@ -588,10 +592,7 @@ export default function DemandDashboard() {
   if (loadError) {
     return (
       <main className="promo-dashboard">
-        <header className="promo-header">
-          <h1>TH CPG - Promotional Fcst Inc Cases Demand Review</h1>
-          <p>Unable to load the embedded dashboard data.</p>
-        </header>
+        <DashboardHeader dashboardYear={dashboardYear} message="Unable to load the embedded dashboard data." />
       </main>
     );
   }
@@ -599,25 +600,17 @@ export default function DemandDashboard() {
   if (!dashboardData) {
     return (
       <main className="promo-dashboard">
-        <header className="promo-header">
-          <h1>TH CPG - Promotional Fcst Inc Cases Demand Review</h1>
-          <p>Loading embedded forecast data...</p>
-        </header>
+        <DashboardHeader dashboardYear={dashboardYear} message="Loading embedded forecast data..." />
       </main>
     );
   }
 
   return (
     <main className="promo-dashboard">
-      <header className="promo-header">
-        <h1>TH CPG - Promotional Fcst Inc Cases Demand Review</h1>
-        <p>
-          In-market execution dates | Cases pro-rated by execution days per
-          calendar month | Fcst Inc Cases &gt; 0 rows only | 2025 =
-          Closed/Committed | 2026 = Closed/Planned/Committed | MoM =
-          {momPeriodLabels.comparison} pull vs {momPeriodLabels.base} pull
-        </p>
-      </header>
+      <DashboardHeader
+        dashboardYear={dashboardYear}
+        message={`In-market execution dates | Cases pro-rated by execution days per calendar month | Fcst Inc Cases > 0 rows only | ${Object.entries(META.methodology?.year_status_filter || {}).map(([year, statuses]) => `${year} = ${statuses.join("/")}`).join(" | ")} | ${META.refresh_month} pull | ${momAvailable ? `MoM = ${momPeriodLabels.comparison} pull vs ${momPeriodLabels.base} pull` : "MoM starts with the next monthly pull"}`}
+      />
 
       <StatsBar periodLabels={periodLabels} stats={tableData.stats} />
 
@@ -636,6 +629,7 @@ export default function DemandDashboard() {
             active={activeTab === bannerTabId(name)}
             name={name}
             momPeriodLabels={momPeriodLabels}
+            momAvailable={momAvailable}
             momRow={findRetailerTotal(momData, name)}
             onClick={() => setActiveTab(bannerTabId(name))}
             yoyPeriodLabels={yoyPeriodLabels}
@@ -648,6 +642,8 @@ export default function DemandDashboard() {
         {tabs.map((tab) => (
           <button
             className={`tab-btn${activeTab === tab.id ? " active" : ""}`}
+            disabled={!momAvailable && tab.id.endsWith("-mom")}
+            title={!momAvailable && tab.id.endsWith("-mom") ? momComparison.reason : undefined}
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             type="button"
@@ -664,6 +660,7 @@ export default function DemandDashboard() {
         {activeBanner ? (
           <ComparisonToggle
             comparisonKey={retailerComparisonKey}
+            momAvailable={momAvailable}
             onChange={(comparisonKey) => {
               setRetailerComparisonKey(comparisonKey);
               setExpandedGroups(new Set());
@@ -741,7 +738,29 @@ export default function DemandDashboard() {
   );
 }
 
-function ComparisonToggle({ comparisonKey, onChange }) {
+function DashboardHeader({ dashboardYear, message }) {
+  return (
+    <header className="promo-header">
+      <div className="header-copy">
+        <h1>TH CPG - Promotional Fcst Inc Cases Demand Review ({dashboardYear})</h1>
+        <p>{message}</p>
+      </div>
+      <nav className="year-selector" aria-label="Dashboard year">
+        {[2026, 2027].map((year) => (
+          <a
+            key={year}
+            href={year === 2026 ? "/" : "/2027"}
+            aria-current={year === dashboardYear ? "page" : undefined}
+          >
+            {year} Dashboard
+          </a>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
+function ComparisonToggle({ comparisonKey, onChange, momAvailable = true }) {
   return (
     <div className="comparison-toggle segmented-control" aria-label="Retailer comparison">
       <span>Comparison</span>
@@ -754,6 +773,8 @@ function ComparisonToggle({ comparisonKey, onChange }) {
       </button>
       <button
         className={comparisonKey === "mom" ? "active" : ""}
+        disabled={!momAvailable}
+        title={!momAvailable ? "MoM starts with the next monthly pull" : undefined}
         onClick={() => onChange("mom")}
         type="button"
       >
@@ -911,12 +932,19 @@ function ModeToggle({ blendDisplays, onChange }) {
   );
 }
 
-function RetailerCard({ active, momPeriodLabels, momRow, name, onClick, yoyPeriodLabels, yoyRow }) {
+function RetailerCard({ active, momPeriodLabels, momAvailable, momRow, name, onClick, yoyPeriodLabels, yoyRow }) {
   return (
     <button className={`card${active ? " active-card" : ""}`} onClick={onClick} type="button">
       <div className="card-name" title={name}>{name}</div>
       <RetailerCardMetric label="YoY" periodLabels={yoyPeriodLabels} row={yoyRow} />
-      <RetailerCardMetric label="MoM" periodLabels={momPeriodLabels} row={momRow} />
+      {momAvailable ? (
+        <RetailerCardMetric label="MoM" periodLabels={momPeriodLabels} row={momRow} />
+      ) : (
+        <div className="card-section">
+          <div className="card-section-title">MoM</div>
+          <div className="card-pending">First pull. Available next month.</div>
+        </div>
+      )}
     </button>
   );
 }

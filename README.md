@@ -1,16 +1,18 @@
 # Demand Review Dashboard
 
 Sites dashboard for reviewing Tim Hortons CPG promotional forecast incremental
-cases year-over-year between 2025 and 2026, plus month-over-month changes
-between the September and October forecast pulls.
+cases for two dashboard years. The 2026 dashboard compares 2026 against 2025
+and November against October. The 2027 dashboard compares the first 2027 pull
+against the latest 2026 pull; its MoM views remain unavailable until the next pull.
+The top-right year selector switches between `/` (2026) and `/2027`.
 
 The dashboard is built from embedded generated data. There is no upload control
 in the site.
 
 In the all-retailer Product Group views, product groups expand into MPGs and
 MPGs expand into selected major-retailer rows sorted by full-year delta/change.
-Retailer rows then expand into the promo IDs sourced from column H of the demand
-workbooks. In the all-retailer Retailer views, each retailer expands into product
+Retailer rows then expand into promo IDs read from the named `Promo ID` column.
+In the all-retailer Retailer views, each retailer expands into product
 group, MPG, and promo ID. Retailer-specific tabs include a YoY/MoM selector and
 expand from product group to MPG to promo ID. All drilldown values switch with
 the display blending toggle.
@@ -24,9 +26,10 @@ volume table above it.
 
 Raw workbooks are stored in `data/raw`:
 
-- `DR 2025 - 2026-10-02 (EXCEXP_TLS_000JJKSK3).xlsx` for the latest 2025 YoY pull
-- `DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx` for the latest 2026 YoY and October MoM pull
-- `DR 2026 - 2026-08-28 (EXCEXP_TLS_000JHWRH0).xlsx` for the September-labelled MoM baseline previously in the site
+- `DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx` for the latest 2025 YoY pull
+- `DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx` for the latest 2026 pull and the 2027 YoY baseline
+- `DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx` for the preserved October MoM baseline
+- `DR 2027 - 2026-11-02 (ExcelExport0).xlsx` for 2027, including shipment dates; supersedes the first export without shipment dates
 - `Product List 20260629 (2).xlsx`
 - `Market List.xlsx`
 
@@ -49,6 +52,10 @@ Generated dashboard data is written to:
 - `data/promo-mom-excluded-rows.csv` for MoM rows excluded by methodology
 - `data/dashboard-summary.json` for transformation totals
 
+The 2027 equivalents are stored in `data/2027/`, and its browser payload is
+`public/data/promo-dashboard-data-2027.json`. Both dashboard years use the same
+2026-derived regular-case denominators, keeping 2026 volume identical across pages.
+
 ## Methodology
 
 Run:
@@ -62,8 +69,9 @@ The builder:
 - uses product-level `Fcst Inc Cases`;
 - keeps only rows where `Fcst Inc Cases > 0`;
 - includes 2025 rows with `Closed` or `Committed` promo status;
-- includes 2026 rows with `Closed`, `Planned`, or `Committed` promo status;
-- compares YoY as 2026 less 2025 and MoM as the October pull less the September-labelled pull;
+- includes 2026 and 2027 rows with `Closed`, `Planned`, or `Committed` promo status;
+- compares YoY as the dashboard year less the preceding year and 2026 MoM as November less October;
+- reads fields by header name, using the last `Fcst Inc Cases` column where the older layout repeats the label; it does not use `Fcst Inc` (sales value) or add overlapping cases;
 - uses `Execution Start` through `Execution End`;
 - pro-rates cases into calendar months by inclusive execution days;
 - treats inventory build as positive cases prorated from `TLS Ship Start`
@@ -76,7 +84,7 @@ The builder:
   level;
 - maps retailer/customer names through `Market List.xlsx` and renders active
   mapped retailers from the current demand workbook;
-- carries promo IDs from demand-workbook column H into reconciled drilldowns;
+- carries the named `Promo ID` field into reconciled drilldowns, regardless of column position;
 - excludes Amazon and Costco from all-retailer rollup tabs, product-group
   rollup totals, and top-line rollup statistics, while keeping their individual
   retailer tabs intact;
@@ -91,6 +99,24 @@ The builder:
     display/DRP as 1 case;
 - writes a display-conversion audit showing converted and unconverted display
   products.
+
+Approved November addition: `TDSHLS-288/540` is a loaded-soup DRP, converting
+288 cans / 12 cans per case = 24 cases per DRP into `Loaded Soups 12/540ml`.
+The new Fed Coop promo's 76 DRPs therefore contribute 1,824 blended cases and
+76 display cases when displays are separate. Existing conversion rules are unchanged.
+
+## Refresh Validation
+
+```bash
+node tests/transform.test.js
+python -m unittest discover -s tests -p test_builder.py
+python scripts/audit_dashboard_refresh.py --year 2026 --before outputs/november-refresh-audit/october-dashboard-before.json --output data/refresh-audit-2026-11-02.json
+python scripts/audit_dashboard_refresh.py --year 2027 --before public/data/promo-dashboard-data.json --output data/2027/refresh-audit-2026-11-02.json
+```
+
+The audits independently reconcile source filters, quantities, conversion components,
+execution-day allocation, inventory lifecycle balance, all hierarchy totals and promo
+parents, preserved baseline vectors, and original workbook hashes.
 
 Rows that cannot be mapped to a supplied retailer, have no positive incremental
 cases, fail the status filter, or cannot map to an MPG are preserved in the

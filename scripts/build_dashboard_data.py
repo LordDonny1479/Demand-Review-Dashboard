@@ -14,9 +14,10 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
-YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-10-02 (EXCEXP_TLS_000JJKSK3).xlsx"
-SEPTEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-08-28 (EXCEXP_TLS_000JHWRH0).xlsx"
+YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx"
 OCTOBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx"
+NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx"
+NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-02 (ExcelExport0).xlsx"
 PRODUCT_XLSX = RAW_DIR / "Product List 20260629 (2).xlsx"
 MARKET_XLSX = RAW_DIR / "Market List.xlsx"
 
@@ -38,6 +39,7 @@ PERIOD_KEYS = ("base", "comparison")
 STATUS_BY_YEAR = {
     2025: {"Closed", "Committed"},
     2026: {"Closed", "Planned", "Committed"},
+    2027: {"Closed", "Planned", "Committed"},
 }
 
 COMPARISON_CONFIGS = {
@@ -45,7 +47,7 @@ COMPARISON_CONFIGS = {
         "label": "YoY",
         "sheets": [
             {"workbook": YOY_2025_XLSX, "name": "Rebates", "period_key": "base", "label": "2025", "short_label": "'25", "actual_year": 2025},
-            {"workbook": OCTOBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "2026", "short_label": "'26", "actual_year": 2026},
+            {"workbook": NOVEMBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "2026", "short_label": "'26", "actual_year": 2026},
         ],
         "period_labels": {
             "base": "2025",
@@ -63,23 +65,55 @@ COMPARISON_CONFIGS = {
     "mom": {
         "label": "MoM",
         "sheets": [
-            {"workbook": SEPTEMBER_2026_XLSX, "name": "Rebates", "period_key": "base", "label": "September", "short_label": "September", "actual_year": 2026},
-            {"workbook": OCTOBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "October", "short_label": "October", "actual_year": 2026},
+            {"workbook": OCTOBER_2026_XLSX, "name": "Rebates", "period_key": "base", "label": "October", "short_label": "October", "actual_year": 2026},
+            {"workbook": NOVEMBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "November", "short_label": "November", "actual_year": 2026},
         ],
         "period_labels": {
-            "base": "September",
-            "comparison": "October",
-            "base_short": "September",
-            "comparison_short": "October",
-            "base_stat": "September Cases",
-            "comparison_stat": "October Cases",
+            "base": "October",
+            "comparison": "November",
+            "base_short": "October",
+            "comparison_short": "November",
+            "base_stat": "October Cases",
+            "comparison_stat": "November Cases",
             "delta": "Change",
             "delta_stat": "MoM Change Cases",
             "pct_stat": "MoM %",
-            "legend": "Grey = September pull | Bold = October pull | Full Year change includes %",
+            "legend": "Grey = October pull | Bold = November pull | Full Year change includes %",
         },
     },
 }
+
+COMPARISON_CONFIGS_BY_YEAR = {
+    2026: COMPARISON_CONFIGS,
+    2027: {
+        "yoy": {
+            "label": "YoY",
+            "sheets": [
+                {"workbook": NOVEMBER_2026_XLSX, "name": "Rebates", "period_key": "base", "label": "2026", "short_label": "'26", "actual_year": 2026},
+                {"workbook": NOVEMBER_2027_XLSX, "name": "Rebates", "period_key": "comparison", "label": "2027", "short_label": "'27", "actual_year": 2027},
+            ],
+            "period_labels": {
+                "base": "2026", "comparison": "2027", "base_short": "'26", "comparison_short": "'27",
+                "base_stat": "FY 2026 Cases", "comparison_stat": "FY 2027 Cases",
+                "delta": "Delta", "delta_stat": "YoY Delta Cases", "pct_stat": "YoY %",
+                "legend": "Grey = 2026 | Bold = 2027 | Full Year delta includes %",
+            },
+        },
+    },
+}
+
+
+def output_paths(dashboard_year=2026):
+    folder = ROOT / "data" if dashboard_year == 2026 else ROOT / "data" / str(dashboard_year)
+    filename = "promo-dashboard-data.json" if dashboard_year == 2026 else f"promo-dashboard-data-{dashboard_year}.json"
+    return {
+        "folder": folder,
+        "public": ROOT / "public" / "data" / filename,
+        "dashboard": folder / "promo-yoy-dashboard.json",
+        "mom_dashboard": folder / "promo-mom-dashboard.json",
+        "summary": folder / "dashboard-summary.json",
+        "displays": folder / "display-conversion-audit.csv",
+    }
 
 BANNER_ORDER = []
 
@@ -154,6 +188,15 @@ CATEGORY_FALLBACKS = {
 HB_MIX_BASE_PACK_SIZE = "HB MIX 4/24EA"
 HB_MIX_BASE_PACK_QTY = 4.0
 MIXED_DRP_COMPONENTS = {
+    "TDSHLS-288/540": [
+        {
+            "base_pack_size": "LOADED SOUPS 12/540ML",
+            "product_group": "Soups and Hot Bowls",
+            "component_label": "loaded soup",
+            "units": 288.0,
+            "case_pack_qty": 12.0,
+        },
+    ],
     "6320915034": [
         {
             "base_pack_size": "HB HOT CHOCOLATE 12/500GR",
@@ -705,22 +748,32 @@ def raw_demand_rows(item_by_id, pack_groups, sheet_configs: list[dict]):
         sheet_name = sheet_config["name"]
         sheet = workbook[sheet_name]
         year = sheet_config["actual_year"]
+        headers = next(sheet.iter_rows(min_row=6, max_row=6, values_only=True))
+        columns = {name: index for index, name in enumerate(headers) if name}
+        required = ("Market", "Execution Start", "Execution End", "Description", "Promo ID", "Approval Status", "Promo Status", "Product ID", "Product", "Promotion Type", "Fcst Base Cases", "Fcst Inc Cases", "Fcst Total Cases")
+        missing = set(required) - columns.keys()
+        if missing:
+            raise ValueError(f"{workbook_path.name}: missing required columns {sorted(missing)}")
         for row_number, row in enumerate(sheet.iter_rows(min_row=7, values_only=True), start=7):
             if not any(value is not None for value in row):
                 continue
 
-            product_id = clean(row[23])
-            product = clean(row[24])
+            def cell(name):
+                index = columns.get(name)
+                return row[index] if index is not None else None
+
+            product_id = clean(cell("Product ID"))
+            product = clean(cell("Product"))
             rec = lookup_product(product_id, product, item_by_id, pack_groups)
             is_display = bool(
-                rec
-                and is_display_text(
+                product_id.upper() in MIXED_DRP_COMPONENTS
+                or (rec and is_display_text(
                     product_id,
                     product,
                     rec["pack_size_id"],
                     rec["pack_size"],
                     rec["item"],
-                )
+                ))
             )
 
             rows.append(
@@ -731,22 +784,22 @@ def raw_demand_rows(item_by_id, pack_groups, sheet_configs: list[dict]):
                     "year": year,
                     "period_key": sheet_config["period_key"],
                     "period_label": sheet_config["label"],
-                    "market": clean(row[0]),
-                    "contract_start": as_date(row[1]),
-                    "execution_start": as_date(row[2]),
-                    "tls_ship_start": as_date(row[3]),
-                    "contract_end": as_date(row[4]),
-                    "execution_end": as_date(row[5]),
-                    "description": clean(row[6]),
-                    "promo_id": clean(row[7]),
-                    "approval_status": clean(row[8]),
-                    "promo_status": clean(row[9]),
+                    "market": clean(cell("Market")),
+                    "contract_start": as_date(cell("Contract Start")),
+                    "execution_start": as_date(cell("Execution Start")),
+                    "tls_ship_start": as_date(cell("TLS Ship Start")),
+                    "contract_end": as_date(cell("Contract End")),
+                    "execution_end": as_date(cell("Execution End")),
+                    "description": clean(cell("Description")),
+                    "promo_id": clean(cell("Promo ID")),
+                    "approval_status": clean(cell("Approval Status")),
+                    "promo_status": clean(cell("Promo Status")),
                     "product_id": product_id,
                     "product": product,
-                    "promotion_type": clean(row[28]),
-                    "forecast_base_cases": number(row[34]),
-                    "forecast_incremental_cases": number(row[35]),
-                    "forecast_total_cases": number(row[36]),
+                    "promotion_type": clean(cell("Promotion Type")),
+                    "forecast_base_cases": number(cell("Fcst Base Cases")),
+                    "forecast_incremental_cases": number(cell("Fcst Inc Cases")),
+                    "forecast_total_cases": number(cell("Fcst Total Cases")),
                     "product_record": rec,
                     "is_display_product": is_display,
                 }
@@ -1848,25 +1901,33 @@ def comparison_summary(config: dict, transformed: dict, dashboard_modes: dict):
     }
 
 
-def build_outputs():
+def build_outputs(dashboard_year=2026):
     global BANNER_ORDER
 
+    comparison_configs = COMPARISON_CONFIGS_BY_YEAR[dashboard_year]
+    paths = output_paths(dashboard_year)
     market_map, configured_banner_order = load_market_map()
     products, item_by_id, pack_groups = load_products()
     demand_rows_by_comparison = {
         key: raw_demand_rows(item_by_id, pack_groups, config["sheets"])
-        for key, config in COMPARISON_CONFIGS.items()
+        for key, config in comparison_configs.items()
     }
     all_demand_rows = [
         row
         for demand_rows in demand_rows_by_comparison.values()
         for row in demand_rows
     ]
-    base_lookup = build_base_pack_lookup(products, all_demand_rows)
+    # Share case-pack denominators with 2026 so its volumes reconcile across pages.
+    conversion_rows = all_demand_rows if dashboard_year == 2026 else [
+        row
+        for config in COMPARISON_CONFIGS.values()
+        for row in raw_demand_rows(item_by_id, pack_groups, config["sheets"])
+    ]
+    base_lookup = build_base_pack_lookup(products, conversion_rows)
 
     transformed = {
         key: transform_comparison(key, config, demand_rows_by_comparison[key], base_lookup, market_map)
-        for key, config in COMPARISON_CONFIGS.items()
+        for key, config in comparison_configs.items()
     }
 
     BANNER_ORDER = active_banner_order(
@@ -1881,7 +1942,7 @@ def build_outputs():
 
     comparison_dashboards = {}
     comparison_summaries = {}
-    for key, config in COMPARISON_CONFIGS.items():
+    for key, config in comparison_configs.items():
         dashboard_modes = {
             mode: build_dashboard_from_rows(rows)
             for mode, rows in transformed[key]["mode_rows"].items()
@@ -1900,6 +1961,7 @@ def build_outputs():
             if field not in {"promo_rows", "inventory"}
         }
         comparison_dashboards[key] = {
+            "available": True,
             "label": config["label"],
             "period_labels": config["period_labels"],
             "mode_labels": DATA_MODES,
@@ -1908,6 +1970,15 @@ def build_outputs():
             **legacy_blended,
         }
         comparison_summaries[key] = comparison_summary(config, transformed[key], dashboard_modes)
+
+    if "mom" not in comparison_dashboards:
+        reason = "First 2027 pull: November is the baseline. MoM starts with the next monthly pull."
+        comparison_dashboards["mom"] = {
+            "label": "MoM", "available": False, "reason": reason,
+            "period_labels": {"base": "Previous pull", "comparison": "November"},
+            "modes": {}, "banner_order": [],
+        }
+        comparison_summaries["mom"] = {"available": False, "reason": reason}
 
     yoy_dashboard = comparison_dashboards["yoy"]
     yoy_summary = comparison_summaries["yoy"]
@@ -1933,15 +2004,18 @@ def build_outputs():
         **legacy_yoy_modes["blended"],
     }
 
+    yoy_sources = comparison_configs["yoy"]["sheets"]
+    mom_sources = comparison_configs.get("mom", {}).get("sheets", [])
     summary = {
+        "dashboard_year": dashboard_year,
+        "refresh_month": "November",
+        "refresh_date": "2026-11-02",
         "generated_from": {
-            "demand_workbook": f"{YOY_2025_XLSX.name} + {OCTOBER_2026_XLSX.name}",
-            "yoy_workbook": f"{YOY_2025_XLSX.name} + {OCTOBER_2026_XLSX.name}",
-            "yoy_2025_workbook": YOY_2025_XLSX.name,
-            "yoy_2026_workbook": OCTOBER_2026_XLSX.name,
-            "mom_workbook": f"{SEPTEMBER_2026_XLSX.name} (September) + {OCTOBER_2026_XLSX.name} (October)",
-            "mom_september_workbook": SEPTEMBER_2026_XLSX.name,
-            "mom_october_workbook": OCTOBER_2026_XLSX.name,
+            "demand_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
+            "yoy_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
+            **{f"yoy_{sheet['actual_year']}_workbook": sheet["workbook"].name for sheet in yoy_sources},
+            "mom_workbook": " + ".join(f"{sheet['workbook'].name} ({sheet['label']})" for sheet in mom_sources) or "Not available - first pull",
+            **{f"mom_{sheet['label'].lower()}_workbook": sheet["workbook"].name for sheet in mom_sources},
             "product_workbook": PRODUCT_XLSX.name,
             "market_workbook": MARKET_XLSX.name,
         },
@@ -1951,8 +2025,8 @@ def build_outputs():
             "date_method": "Execution Start through Execution End, prorated by inclusive execution days per calendar month",
             "inventory_method": "Inventory build is positive and prorated from TLS Ship Start through Execution Start, inclusive; inventory burn is the same volume negative and prorated from Execution Start through Execution End, inclusive; if TLS Ship Start is after Execution Start, the full build is assigned to the TLS Ship Start month",
             "year_status_filter": {
-                "2025": sorted(STATUS_BY_YEAR[2025]),
-                "2026": sorted(STATUS_BY_YEAR[2026]),
+                str(sheet["actual_year"]): sorted(STATUS_BY_YEAR[sheet["actual_year"]])
+                for sheet in yoy_sources
             },
             "display_method": "Toggleable: blended mode converts display/DRP/PDQ pack sizes to equivalent regular cases; separate mode keeps display/DRP rows separate and counts each as 1 case",
             "product_level": "Product group is sourced from Product List column Q (Demand Review Planner); MPG pack-size level combines individual flavours",
@@ -1960,7 +2034,7 @@ def build_outputs():
             "visible_banner_tabs": visible_banner_order,
             "market_mapping": "Retailer/customer names are mapped from Market List.xlsx",
             "market_overrides": MARKET_OVERRIDES,
-            "mom_comparison": "MoM compares the October 2 pull against the September-labelled August 28 pull previously in the site using the same product, market, status, date, and display-conversion methodology",
+            "mom_comparison": "November pull versus the October pull previously in the site; the same product, market, status, date, and display-conversion methodology applies" if mom_sources else comparison_dashboards["mom"]["reason"],
             "site_excluded_banners": sorted(SITE_EXCLUDED_BANNERS),
             "rollup_excluded_banners": sorted(ROLLUP_EXCLUDED_BANNERS),
             "retailer_visibility_rule": f"Show focus retailers plus retailers whose absolute change is greater than {CHANGE_VISIBILITY_THRESHOLD:.0%} of the total absolute change for the active comparison and display mode",
@@ -1979,48 +2053,38 @@ def build_outputs():
         "unconverted_display_products": yoy_summary["unconverted_display_products"],
         "detail_rows": yoy_summary["detail_rows"],
         "mode_totals": yoy_summary["mode_totals"],
-        "total_cases_2025": yoy_dashboard["modes"]["blended"]["stats"]["fy25"],
-        "total_cases_2026": yoy_dashboard["modes"]["blended"]["stats"]["fy26"],
+        f"total_cases_{dashboard_year - 1}": yoy_dashboard["modes"]["blended"]["stats"]["fy25"],
+        f"total_cases_{dashboard_year}": yoy_dashboard["modes"]["blended"]["stats"]["fy26"],
         "delta_cases": yoy_dashboard["modes"]["blended"]["stats"]["delta"],
         "delta_pct": yoy_dashboard["modes"]["blended"]["stats"]["delta_pct"],
     }
 
-    OUTPUT_MODULE.parent.mkdir(parents=True, exist_ok=True)
-    PUBLIC_DASHBOARD_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_DASHBOARD_JSON.parent.mkdir(parents=True, exist_ok=True)
-    PUBLIC_DASHBOARD_JSON.write_text(
+    paths["folder"].mkdir(parents=True, exist_ok=True)
+    paths["public"].parent.mkdir(parents=True, exist_ok=True)
+    paths["public"].write_text(
         json.dumps({"MONTHS": MONTHS, "RAW": dashboard, "META": summary}, separators=(",", ":")),
         encoding="utf-8",
     )
-    OUTPUT_DASHBOARD_JSON.write_text(json.dumps(dashboard, separators=(",", ":")), encoding="utf-8")
-    OUTPUT_MOM_DASHBOARD_JSON.write_text(
+    paths["dashboard"].write_text(json.dumps(dashboard, separators=(",", ":")), encoding="utf-8")
+    paths["mom_dashboard"].write_text(
         json.dumps(comparison_dashboards["mom"], separators=(",", ":")),
         encoding="utf-8",
     )
-    OUTPUT_SUMMARY.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    OUTPUT_MODULE.write_text(module_text(dashboard, summary), encoding="utf-8")
+    paths["summary"].write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    if dashboard_year == 2026:
+        OUTPUT_MODULE.write_text(module_text(dashboard, summary), encoding="utf-8")
 
-    write_csv(OUTPUT_DETAIL, detail_fieldnames(), transformed["yoy"]["detail_rows"])
-    write_csv(OUTPUT_MOM_DETAIL, detail_fieldnames(), transformed["mom"]["detail_rows"])
-    write_csv(
-        OUTPUT_INVENTORY_DETAIL,
-        inventory_detail_fieldnames(),
-        transformed["yoy"]["inventory_detail_rows"],
-    )
-    write_csv(
-        OUTPUT_MOM_INVENTORY_DETAIL,
-        inventory_detail_fieldnames(),
-        transformed["mom"]["inventory_detail_rows"],
-    )
-    write_csv(OUTPUT_EXCLUDED, excluded_fieldnames(), transformed["yoy"]["excluded_rows"])
-    write_csv(OUTPUT_MOM_EXCLUDED, excluded_fieldnames(), transformed["mom"]["excluded_rows"])
+    for key, result in transformed.items():
+        write_csv(paths["folder"] / f"promo-{key}-detail.csv", detail_fieldnames(), result["detail_rows"])
+        write_csv(paths["folder"] / f"promo-{key}-inventory-detail.csv", inventory_detail_fieldnames(), result["inventory_detail_rows"])
+        write_csv(paths["folder"] / f"promo-{key}-excluded-rows.csv", excluded_fieldnames(), result["excluded_rows"])
     all_display_audit = [
         row
         for result in transformed.values()
         for row in result["display_audit"].values()
     ]
     write_csv(
-        OUTPUT_DISPLAY_AUDIT,
+        paths["displays"],
         [
             "comparison_key",
             "product_id",
@@ -2188,4 +2252,4 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict]):
 
 
 if __name__ == "__main__":
-    print(json.dumps(build_outputs(), indent=2))
+    print(json.dumps({str(year): build_outputs(year)["mode_totals"] for year in COMPARISON_CONFIGS_BY_YEAR}, indent=2))

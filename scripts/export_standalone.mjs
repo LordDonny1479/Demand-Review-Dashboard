@@ -34,7 +34,8 @@ const [dashboardJson, css] = await Promise.all([
   fs.readFile(cssPath, "utf8"),
 ]);
 
-JSON.parse(dashboardJson);
+const archiveYear = JSON.parse(dashboardJson).META?.dashboard_year || 2026;
+const archiveDataUrl = archiveYear === 2027 ? "/data/promo-dashboard-data-2027.json" : "/data/promo-dashboard-data.json";
 
 const vitePackage = await fs.realpath(path.join(ROOT, "node_modules", "vite", "package.json"));
 const viteRequire = createRequire(vitePackage);
@@ -72,7 +73,7 @@ const embeddedData = document.getElementById("dashboard-data").textContent;
 const nativeFetch = window.fetch.bind(window);
 window.fetch = (input, init) => {
   const url = typeof input === "string" ? input : input?.url;
-  if (url && url.endsWith("/data/promo-dashboard-data.json")) {
+  if (url && url.endsWith(${JSON.stringify(archiveDataUrl)})) {
     return Promise.resolve(new Response(embeddedData, {
       status: 200,
       headers: { "Content-Type": "application/json" },
@@ -81,7 +82,7 @@ window.fetch = (input, init) => {
   return nativeFetch(input, init);
 };
 
-createRoot(document.getElementById("root")).render(React.createElement(DemandDashboard));
+createRoot(document.getElementById("root")).render(React.createElement(DemandDashboard, { dashboardYear: ${archiveYear} }));
 `;
 
 const build = await esbuild.build({

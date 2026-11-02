@@ -1,4 +1,5 @@
 comparison_key,product_id,product,blended_product_group,blended_mpg,separate_product_group,separate_mpg,cases_per_display,converted,conversion_note
+mom,TDSHSP-576/284,SOUPS 576/284ML,Condensed Soup,Soups 24/284ml,Condensed Soup Displays,Soups 576/284ml,24.0,yes,Display pack 576/284ML converted to regular case pack 24/284ML
 mom,6320917215,TDL GRANOLA BAR BC/DC/SC DISP 56/5 EA,Granola,Granola Bar 12/5/30g,Granola Displays,Granola Bar 56/5ea,4.666667,yes,Display pack 56/5EA converted to regular case pack 12/5EA
 mom,6320920672,TDL ORG/CANDY HOT CHOC DISPLAY 36/500 GR,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 36/500g,1.5,yes,Mixed DRP split: 18 candy cane hot chocolate units / regular case pack 12 = 1.5 cases
 mom,6320924585,TDL ORG/CANDY HOT CHOC 1/2 DRP 240/500 G,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 240/500g,10.0,yes,Mixed DRP split: 120 candy cane hot chocolate units / regular case pack 12 = 10 cases
@@ -39,11 +40,8 @@ mom,6320920674,TDL KCUP WINTER/HC/FVC DISPLAY 48/10 CT,Single Serve,SS KComp 6/1
 mom,6320920674,TDL KCUP WINTER/HC/FVC DISPLAY 48/10 CT,Single Serve,SS KComp 6/10ct,Sweet & Creamy Displays,HB Mix Displayer 48/10ea,2.0,yes,Mixed DRP split: 12 cappuccino french vanilla k-cup units / regular case pack 6 = 2 cases
 mom,6320920678,TDL WINTER/HC/FVC KCUP SS PDQ 24/10 CT,Single Serve,SS KComp 6/10ct,Single Serve Displays,SS KComp 24/10ct,2.0,yes,Mixed DRP split: 12 winter blend k-cup units / regular case pack 6 = 2 cases
 mom,6320920678,TDL WINTER/HC/FVC KCUP SS PDQ 24/10 CT,Single Serve,SS KComp 6/10ct,Single Serve Displays,SS KComp 24/10ct,1.0,yes,Mixed DRP split: 6 cappuccino french vanilla k-cup units / regular case pack 6 = 1 cases
-mom,6320920753,TDL KCUP WINTER/ORG/FVC DISPLAY 48/10 CT,Single Serve,SS KComp 6/10ct,Single Serve Displays,SS KComp 48/10ct,4.0,yes,Mixed DRP split: 24 winter blend k-cup units / regular case pack 6 = 4 cases
-mom,6320920753,TDL KCUP WINTER/ORG/FVC DISPLAY 48/10 CT,Single Serve,SS KComp 6/10ct,Single Serve Displays,SS KComp 48/10ct,2.0,yes,Mixed DRP split: 12 cappuccino french vanilla k-cup units / regular case pack 6 = 2 cases
 mom,6320912132,TDL ORIGINAL KCUP DISPLAY 48/12 CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 48/12ct,8.0,yes,Display pack 48/12CT converted to regular case pack 6/12CT
 mom,6320912133,TDL ORG/DR KCUP DISPLAY 48/12 CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 48/12ct,8.0,yes,Display pack 48/12CT converted to regular case pack 6/12CT
-mom,6320920753,TDL KCUP WINTER/ORG/FVC DISPLAY 48/10 CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 48/10ct,2.0,yes,Mixed DRP split: 12 original k-cup units / regular case pack 6 = 2 cases
 mom,6320923971,TDL ORG/DR/PKS KCUP DISPLAY 48/12CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 48/12ct,8.0,yes,Display pack 48/12CT converted to regular case pack 6/12CT
 mom,6320925369,TDL GBR/ORG KCUP DISPLAY 48/12CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 48/12ct,8.0,yes,Display pack 48/12CT converted to regular case pack 6/12CT
 mom,6320926000,TDL PKS/ORG KCUP DISPLAY 48/12CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 48/12ct,8.0,yes,Display pack 48/12CT converted to regular case pack 6/12CT
