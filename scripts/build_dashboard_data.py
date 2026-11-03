@@ -14,10 +14,10 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
-YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx"
+YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx"
 OCTOBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx"
-NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx"
-NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-02 (ExcelExport0).xlsx"
+NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx"
+NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-03 (ExcelExport0).xlsx"
 PRODUCT_XLSX = RAW_DIR / "Product List 20260629 (2).xlsx"
 MARKET_XLSX = RAW_DIR / "Market List.xlsx"
 
@@ -2009,7 +2009,7 @@ def build_outputs(dashboard_year=2026):
     summary = {
         "dashboard_year": dashboard_year,
         "refresh_month": "November",
-        "refresh_date": "2026-11-02",
+        "refresh_date": "2026-11-03",
         "generated_from": {
             "demand_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
             "yoy_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),

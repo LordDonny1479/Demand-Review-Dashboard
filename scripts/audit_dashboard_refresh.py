@@ -164,10 +164,10 @@ def verify_promos(rows, totals, label):
             check_rounded(actual[annual], sum(expected[period]), f"{label} promo parent {key}/{annual}")
 
 
-def compare_baseline(previous, refreshed, target_comparison="mom"):
+def compare_baseline(previous, refreshed, target_comparison="mom", source_comparison="yoy", source_period="comparison"):
     checked = 0
     for mode in ("blended", "separate"):
-        old = previous["RAW"]["comparisons"]["yoy"]["modes"][mode]
+        old = previous["RAW"]["comparisons"][source_comparison]["modes"][mode]
         new = refreshed["RAW"]["comparisons"][target_comparison]["modes"][mode]
         for section in ("sales", "inventory"):
             a = old if section == "sales" else old["inventory"]
@@ -176,7 +176,8 @@ def compare_baseline(previous, refreshed, target_comparison="mom"):
                 if kind not in a:
                     continue
                 key_fn = (lambda row: row["label"]) if kind == "retailer_totals" else (lambda row: (*dimensions(row), row["promo_id"])) if kind == "promo_rows" else (lambda row: row.get("row_key", row["label"]))
-                before = {key_fn(r): (*r["m26"], r["fy26"]) for r in a[kind] if kind != "rollup_grp" or not r.get("is_retailer")}
+                source_months, source_total = ("m26", "fy26") if source_period == "comparison" else ("m25", "fy25")
+                before = {key_fn(r): (*r[source_months], r[source_total]) for r in a[kind] if kind != "rollup_grp" or not r.get("is_retailer")}
                 after = {key_fn(r): (*r["m25"], r["fy25"]) for r in b[kind] if kind != "rollup_grp" or not r.get("is_retailer")}
                 for key in before.keys() | after.keys():
                     check(before.get(key, (0,) * 13) == after.get(key, (0,) * 13), f"Preserved baseline {mode}/{section}/{kind}/{key}")
@@ -187,6 +188,9 @@ def compare_baseline(previous, refreshed, target_comparison="mom"):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--before", type=Path, required=True)
+    parser.add_argument("--before-comparison", choices=("yoy", "mom"), default="yoy")
+    parser.add_argument("--before-period", choices=("base", "comparison"), default="comparison")
+    parser.add_argument("--prior-conversions", type=Path)
     parser.add_argument("--year", type=int, choices=(2026, 2027), default=2026)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--before-html", type=Path)
@@ -350,7 +354,9 @@ def main():
         for retailer in ("Walmart", "Canadian Tire", "Amazon", "Costco"):
             row = next(r for r in current["RAW"]["comparisons"][comparison]["modes"]["blended"]["retailer_totals"] if r["label"] == retailer)
             report["spot_checks"].append({"comparison": comparison, "retailer": retailer, "base_cases": row["fy25"], "current_cases": row["fy26"], "change": row["fy26"] - row["fy25"], "current_months": row["m26"]})
-    report["baseline_vectors_checked"] = compare_baseline(previous, current, "mom" if args.year == 2026 else "yoy")
+    report["baseline_vectors_checked"] = compare_baseline(previous, current, "mom" if args.year == 2026 else "yoy", args.before_comparison, args.before_period)
+    report["baseline_source_comparison"] = args.before_comparison
+    report["baseline_source_period"] = args.before_period
     check(json.loads(paths["dashboard"].read_text(encoding="utf-8")) == current["RAW"], "generated YoY JSON matches public payload")
     check(json.loads(paths["mom_dashboard"].read_text(encoding="utf-8")) == current["RAW"]["comparisons"]["mom"], "generated MoM JSON matches public payload")
     check(json.loads(paths["summary"].read_text(encoding="utf-8")) == current["META"], "summary matches public payload")
@@ -359,7 +365,7 @@ def main():
         check(mom["available"] is False and mom["modes"] == {}, "First-pull MoM unavailable, not zero-valued")
     for comparison in configs:
         check(current["META"]["comparisons"][comparison]["unconverted_display_products"] == 0, f"{comparison} all displays converted")
-    prior_conversion_file = args.before.parent / "october-conversions-before.csv"
+    prior_conversion_file = args.prior_conversions or args.before.parent / "october-conversions-before.csv"
     if prior_conversion_file.exists():
         prior_conversions = read_csv(prior_conversion_file)
         new_conversions = read_csv(paths["displays"])
@@ -370,11 +376,13 @@ def main():
             check(before[common] == after[common], f"approved conversion unchanged {common}")
         report["existing_display_components_unchanged"] = len(before.keys() & after.keys())
     originals = [
-        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLEODF_ExcelExport.xlsx", mapping.NOVEMBER_2026_XLSX),
-        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLEODW_ExcelExport.xlsx", mapping.YOY_2025_XLSX),
+        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLIWWB_ExcelExport (1).xlsx", mapping.NOVEMBER_2026_XLSX),
+        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLIWWT_ExcelExport (1).xlsx", mapping.YOY_2025_XLSX),
         (Path.home() / "Downloads/ExcelExport0.xlsx", mapping.NOVEMBER_2027_XLSX),
     ]
     for original, copied in originals:
+        if copied.name not in raw_by_source:
+            continue
         check(hashlib.sha256(original.read_bytes()).digest() == hashlib.sha256(copied.read_bytes()).digest(), f"{original.name} raw copy unchanged")
     report["dashboard_year"] = args.year
     report.update({"checks": dict(COUNTS), "rounding_boundaries": dict(ROUNDING_BOUNDARIES), "errors": ERRORS, "result": "PASS" if not ERRORS else "FAIL"})

@@ -4,8 +4,8 @@ import fs from "node:fs";
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const datasets = [read("public/data/promo-dashboard-data.json"), read("public/data/promo-dashboard-data-2027.json")];
 const expected = {
-  2026: { yoy: { blended: [1491225, 1364060], separate: [1171192, 1073770] }, mom: { blended: [1394725, 1364060], separate: [1099579, 1073770] } },
-  2027: { yoy: { blended: [1364060, 1031893], separate: [1073770, 772799] } },
+  2026: { yoy: { blended: [1491225, 1366566], separate: [1171192, 1076276] }, mom: { blended: [1394725, 1366566], separate: [1099579, 1076276] } },
+  2027: { yoy: { blended: [1366566, 1194860], separate: [1076276, 935766] } },
 };
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const key = (...parts) => parts.join("\u001f");
@@ -64,7 +64,7 @@ for (const { META, MONTHS, RAW } of datasets) {
   const year = META.dashboard_year;
   assert.deepEqual(MONTHS, months);
   assert.equal(META.refresh_month, "November");
-  assert.equal(META.refresh_date, "2026-11-02");
+  assert.equal(META.refresh_date, "2026-11-03");
   assert.equal(META.methodology.volume_source, "Product-level Fcst Inc Cases");
   assert.equal(META.unconverted_display_products, 0);
   assert.deepEqual(META.methodology.market_overrides, { "CG-LCL": "Loblaw" });

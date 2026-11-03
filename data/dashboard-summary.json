@@ -1,15 +1,15 @@
 {
   "dashboard_year": 2026,
   "refresh_month": "November",
-  "refresh_date": "2026-11-02",
+  "refresh_date": "2026-11-03",
   "generated_from": {
-    "demand_workbook": "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx + DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
-    "yoy_workbook": "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx + DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
-    "yoy_2025_workbook": "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx",
-    "yoy_2026_workbook": "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
-    "mom_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx (October) + DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx (November)",
+    "demand_workbook": "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx + DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
+    "yoy_workbook": "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx + DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
+    "yoy_2025_workbook": "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx",
+    "yoy_2026_workbook": "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
+    "mom_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx (October) + DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx (November)",
     "mom_october_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx",
-    "mom_november_workbook": "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
+    "mom_november_workbook": "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
     "product_workbook": "Product List 20260629 (2).xlsx",
     "market_workbook": "Market List.xlsx"
   },
@@ -121,14 +121,14 @@
   },
   "comparisons": {
     "yoy": {
-      "source_workbook": "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx + DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
+      "source_workbook": "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx + DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
       "source_workbooks": [
-        "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx",
-        "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx"
+        "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx",
+        "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx"
       ],
       "periods": [
         {
-          "source_workbook": "DR 2025 - 2026-11-02 (EXCEXP_TLS_000JLEODW).xlsx",
+          "source_workbook": "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx",
           "sheet": "Rebates",
           "label": "2025",
           "actual_year": 2025,
@@ -138,7 +138,7 @@
           ]
         },
         {
-          "source_workbook": "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
+          "source_workbook": "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
           "sheet": "Rebates",
           "label": "2026",
           "actual_year": 2026,
@@ -161,44 +161,44 @@
         "pct_stat": "YoY %",
         "legend": "Grey = 2025 | Bold = 2026 | Full Year delta includes %"
       },
-      "source_rows_read": 8466,
-      "included_source_month_rows": 9610,
-      "included_source_rows": 6125,
-      "excluded_rows": 2341,
+      "source_rows_read": 8523,
+      "included_source_month_rows": 9669,
+      "included_source_rows": 6183,
+      "excluded_rows": 2340,
       "display_products_reviewed": 76,
       "display_products_converted": 76,
       "unconverted_display_products": 0,
-      "detail_rows": 19363,
-      "inventory_detail_rows": 35339,
-      "inventory_source_rows": 6125,
+      "detail_rows": 19481,
+      "inventory_detail_rows": 35573,
+      "inventory_source_rows": 6183,
       "inventory_missing_ship_start_rows": 0,
       "inventory_ship_after_execution_rows": 11,
       "mode_totals": {
         "blended": {
           "fy25": 1491225,
-          "fy26": 1364060,
+          "fy26": 1366566,
           "base_total": 1491225,
-          "comparison_total": 1364060,
-          "delta": -127165,
-          "delta_pct": -8.5,
+          "comparison_total": 1366566,
+          "delta": -124659,
+          "delta_pct": -8.4,
           "banners": 31
         },
         "separate": {
           "fy25": 1171192,
-          "fy26": 1073770,
+          "fy26": 1076276,
           "base_total": 1171192,
-          "comparison_total": 1073770,
-          "delta": -97422,
-          "delta_pct": -8.3,
+          "comparison_total": 1076276,
+          "delta": -94916,
+          "delta_pct": -8.1,
           "banners": 31
         }
       }
     },
     "mom": {
-      "source_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx + DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
+      "source_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx + DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
       "source_workbooks": [
         "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx",
-        "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx"
+        "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx"
       ],
       "periods": [
         {
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "source_workbook": "DR 2026 - 2026-11-02 (EXCEXP_TLS_000JLEODF).xlsx",
+          "source_workbook": "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx",
           "sheet": "Rebates",
           "label": "November",
           "actual_year": 2026,
@@ -236,74 +236,74 @@
         "pct_stat": "MoM %",
         "legend": "Grey = October pull | Bold = November pull | Full Year change includes %"
       },
-      "source_rows_read": 7682,
-      "included_source_month_rows": 8715,
-      "included_source_rows": 5676,
-      "excluded_rows": 2006,
+      "source_rows_read": 7739,
+      "included_source_month_rows": 8774,
+      "included_source_rows": 5734,
+      "excluded_rows": 2005,
       "display_products_reviewed": 58,
       "display_products_converted": 58,
       "unconverted_display_products": 0,
-      "detail_rows": 17529,
-      "inventory_detail_rows": 32486,
-      "inventory_source_rows": 5676,
+      "detail_rows": 17647,
+      "inventory_detail_rows": 32720,
+      "inventory_source_rows": 5734,
       "inventory_missing_ship_start_rows": 0,
       "inventory_ship_after_execution_rows": 3,
       "mode_totals": {
         "blended": {
           "fy25": 1394725,
-          "fy26": 1364060,
+          "fy26": 1366566,
           "base_total": 1394725,
-          "comparison_total": 1364060,
-          "delta": -30665,
-          "delta_pct": -2.2,
+          "comparison_total": 1366566,
+          "delta": -28159,
+          "delta_pct": -2.0,
           "banners": 29
         },
         "separate": {
           "fy25": 1099579,
-          "fy26": 1073770,
+          "fy26": 1076276,
           "base_total": 1099579,
-          "comparison_total": 1073770,
-          "delta": -25809,
-          "delta_pct": -2.3,
+          "comparison_total": 1076276,
+          "delta": -23303,
+          "delta_pct": -2.1,
           "banners": 29
         }
       }
     }
   },
-  "source_rows_read": 8466,
+  "source_rows_read": 8523,
   "data_modes": {
     "blended": "Blend DRPs/displays into regular-case equivalents",
     "separate": "Keep DRPs/displays separate and count each display as 1 case"
   },
-  "included_source_month_rows": 9610,
-  "included_source_rows": 6125,
-  "excluded_rows": 2341,
+  "included_source_month_rows": 9669,
+  "included_source_rows": 6183,
+  "excluded_rows": 2340,
   "display_products_reviewed": 76,
   "display_products_converted": 76,
   "unconverted_display_products": 0,
-  "detail_rows": 19363,
+  "detail_rows": 19481,
   "mode_totals": {
     "blended": {
       "fy25": 1491225,
-      "fy26": 1364060,
+      "fy26": 1366566,
       "base_total": 1491225,
-      "comparison_total": 1364060,
-      "delta": -127165,
-      "delta_pct": -8.5,
+      "comparison_total": 1366566,
+      "delta": -124659,
+      "delta_pct": -8.4,
       "banners": 31
     },
     "separate": {
       "fy25": 1171192,
-      "fy26": 1073770,
+      "fy26": 1076276,
       "base_total": 1171192,
-      "comparison_total": 1073770,
-      "delta": -97422,
-      "delta_pct": -8.3,
+      "comparison_total": 1076276,
+      "delta": -94916,
+      "delta_pct": -8.1,
       "banners": 31
     }
   },
   "total_cases_2025": 1491225,
-  "total_cases_2026": 1364060,
-  "delta_cases": -127165,
-  "delta_pct": -8.5
+  "total_cases_2026": 1366566,
+  "delta_cases": -124659,
+  "delta_pct": -8.4
 }
