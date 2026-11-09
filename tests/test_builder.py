@@ -1,4 +1,5 @@
 import importlib.util
+import copy
 import unittest
 from datetime import date, datetime
 from pathlib import Path
@@ -60,6 +61,23 @@ class BuilderTests(unittest.TestCase):
         reversed_ship = b.inventory_movement_splits(date(2027, 2, 1), date(2027, 1, 1), date(2027, 1, 31))
         self.assertEqual(reversed_ship[0]["splits"][0][0], 1)
         self.assertEqual(reversed_ship[0]["splits"][0][1], 1)
+
+    def test_excludes_only_requested_promo_for_all_years(self):
+        headers = ["Market", "Execution Start", "Execution End", "TLS Ship Start", "Description", "Promo ID", "Approval Status", "Promo Status", "Product ID", "Product", "Promotion Type", "Fcst Base Cases", "Fcst Inc Cases", "Fcst Total Cases"]
+        source = ["NA-JEAN COUTU", datetime(2026, 2, 4), datetime(2026, 2, 10), datetime(2026, 1, 28), "Jean Coutu regular promo", "000JLNZBT", "Approved", "Committed", "TUSSKC-4/24", "SS KCOMP 4/24CT", "TPR/ISF", 0, 38, 38]
+        for year in (2025, 2026, 2027):
+            excluded = self.parse(headers, source)
+            excluded["year"] = year
+            kept = copy.deepcopy(excluded)
+            kept["promo_id"] = "KEEP-JC"
+            kept["source_row"] = 8
+            result = b.transform_comparison("yoy", b.COMPARISON_CONFIGS_BY_YEAR[2027]["yoy"], [excluded, kept], {}, {"NA-JEAN COUTU": "Jean Coutu"})
+            self.assertEqual(len(result["excluded_rows"]), 1)
+            self.assertEqual(result["excluded_rows"][0]["reason"], "Promo explicitly excluded by user")
+            self.assertTrue(result["detail_rows"])
+            self.assertTrue(result["inventory_detail_rows"])
+            self.assertTrue(all(r["promo_id"] == "KEEP-JC" and r["banner"] == "Jean Coutu" for r in result["detail_rows"]))
+            self.assertTrue(all(r["promo_id"] == "KEEP-JC" for r in result["inventory_detail_rows"]))
 
 
 if __name__ == "__main__":

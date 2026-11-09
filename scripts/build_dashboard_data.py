@@ -14,10 +14,10 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
-YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx"
+YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-09 (EXCEXP_TLS_000JM0HAO).xlsx"
 OCTOBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx"
-NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx"
-NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-03 (ExcelExport0).xlsx"
+NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx"
+NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-09 (ExcelExport0).xlsx"
 PRODUCT_XLSX = RAW_DIR / "Product List 20260629 (2).xlsx"
 MARKET_XLSX = RAW_DIR / "Market List.xlsx"
 
@@ -145,6 +145,7 @@ DATA_MODES = {
 
 ROLLUP_EXCLUDED_BANNERS = {"Amazon", "Costco"}
 SITE_EXCLUDED_BANNERS = {"Canada"}
+EXCLUDED_PROMO_IDS = {"000JLNZBT"}
 
 FOCUS_RETAILER_BANNERS = {
     "Canadian Tire",
@@ -821,6 +822,8 @@ def build_base_pack_lookup(products, demand_rows):
             pack_size_by_key.setdefault((key, rec["pack"][0]), rec["pack_size"])
 
     for row in demand_rows:
+        if clean(row.get("promo_id")).upper() in EXCLUDED_PROMO_IDS:
+            continue
         rec = row["product_record"]
         if not rec or not rec.get("pack") or row["is_display_product"]:
             continue
@@ -1629,7 +1632,9 @@ def transform_comparison(comparison_key: str, config: dict, demand_rows: list[di
         rec = row["product_record"]
         reason = None
 
-        if row["promo_status"] not in STATUS_BY_YEAR[year]:
+        if row["promo_id"].upper() in EXCLUDED_PROMO_IDS:
+            reason = "Promo explicitly excluded by user"
+        elif row["promo_status"] not in STATUS_BY_YEAR[year]:
             reason = "Promo status outside dashboard methodology"
         elif row["forecast_incremental_cases"] <= 0:
             reason = "Fcst Inc Cases is not positive"
@@ -2009,7 +2014,7 @@ def build_outputs(dashboard_year=2026):
     summary = {
         "dashboard_year": dashboard_year,
         "refresh_month": "November",
-        "refresh_date": "2026-11-03",
+        "refresh_date": "2026-11-09",
         "generated_from": {
             "demand_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
             "yoy_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
@@ -2036,6 +2041,7 @@ def build_outputs(dashboard_year=2026):
             "market_overrides": MARKET_OVERRIDES,
             "mom_comparison": "November pull versus the October pull previously in the site; the same product, market, status, date, and display-conversion methodology applies" if mom_sources else comparison_dashboards["mom"]["reason"],
             "site_excluded_banners": sorted(SITE_EXCLUDED_BANNERS),
+            "excluded_promo_ids": sorted(EXCLUDED_PROMO_IDS),
             "rollup_excluded_banners": sorted(ROLLUP_EXCLUDED_BANNERS),
             "retailer_visibility_rule": f"Show focus retailers plus retailers whose absolute change is greater than {CHANGE_VISIBILITY_THRESHOLD:.0%} of the total absolute change for the active comparison and display mode",
             "focus_retailer_banners": sorted(FOCUS_RETAILER_BANNERS),

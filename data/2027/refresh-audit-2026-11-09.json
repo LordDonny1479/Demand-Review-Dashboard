@@ -1,0 +1,166 @@
+{
+  "sources": [
+    {
+      "file": "DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx",
+      "sha256": "eed435fc6123ad2d9ade2029c8bbdde82caaedfefd66f514f252b9a38ebcadb7",
+      "nonempty_rows": 3924
+    },
+    {
+      "file": "DR 2027 - 2026-11-09 (ExcelExport0).xlsx",
+      "sha256": "101af11eb81038f7f7df6b11276c038663dfce86f46cf07d79bb5d129151c854",
+      "nonempty_rows": 3309
+    }
+  ],
+  "comparisons": {
+    "yoy": {
+      "raw_rows": 7233,
+      "included_source_rows": 5604,
+      "excluded_source_rows": 1629,
+      "excluded_reasons": {
+        "Fcst Inc Cases is not positive": 1615,
+        "Promo status outside dashboard methodology": 8,
+        "Promo explicitly excluded by user": 2,
+        "Product cannot be mapped to an MPG pack size": 4
+      },
+      "blended_totals": {
+        "fy25": 1389077,
+        "fy26": 1323593,
+        "base_total": 1389077,
+        "comparison_total": 1323593,
+        "delta": -65484,
+        "delta_pct": -4.7,
+        "banners": 29
+      },
+      "separate_totals": {
+        "fy25": 1099267,
+        "fy26": 1066295,
+        "base_total": 1099267,
+        "comparison_total": 1066295,
+        "delta": -32972,
+        "delta_pct": -3.0,
+        "banners": 29
+      }
+    }
+  },
+  "spot_checks": [
+    {
+      "comparison": "yoy",
+      "retailer": "Walmart",
+      "base_cases": 324480,
+      "current_cases": 330980,
+      "change": 6500,
+      "current_months": [
+        426,
+        13298,
+        50122,
+        5716,
+        18905,
+        47634,
+        5704,
+        14183,
+        23623,
+        47994,
+        48011,
+        55364
+      ]
+    },
+    {
+      "comparison": "yoy",
+      "retailer": "Canadian Tire",
+      "base_cases": 50051,
+      "current_cases": 50661,
+      "change": 610,
+      "current_months": [
+        0,
+        1001,
+        2396,
+        1880,
+        1117,
+        803,
+        1545,
+        1293,
+        231,
+        4731,
+        19566,
+        16097
+      ]
+    },
+    {
+      "comparison": "yoy",
+      "retailer": "Amazon",
+      "base_cases": 121412,
+      "current_cases": 68684,
+      "change": -52728,
+      "current_months": [
+        23443,
+        0,
+        0,
+        0,
+        1069,
+        0,
+        21677,
+        16922,
+        0,
+        5333,
+        0,
+        240
+      ]
+    },
+    {
+      "comparison": "yoy",
+      "retailer": "Costco",
+      "base_cases": 1258227,
+      "current_cases": 1482025,
+      "change": 223798,
+      "current_months": [
+        0,
+        301924,
+        285,
+        294223,
+        168127,
+        126096,
+        0,
+        42479,
+        253135,
+        0,
+        432,
+        295324
+      ]
+    }
+  ],
+  "promo_exclusions": [
+    {
+      "comparison": "yoy",
+      "source_workbook": "DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx",
+      "source_row": 2922,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDRGLC-6/930",
+      "source_cases": 156.0
+    },
+    {
+      "comparison": "yoy",
+      "source_workbook": "DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx",
+      "source_row": 2921,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDSSKC-4/30",
+      "source_cases": 200.0
+    }
+  ],
+  "unmapped_retailer_exceptions": [],
+  "baseline_vectors_checked": 32836,
+  "baseline_source_comparison": "yoy",
+  "baseline_source_period": "comparison",
+  "existing_display_components_unchanged": 57,
+  "source_manifest": "refresh-source-manifest-2026-11-09.json",
+  "dashboard_year": 2027,
+  "checks": {
+    "checks": 1068648,
+    "sales_detail_rows": 17067,
+    "inventory_detail_rows": 32242,
+    "table_rows": 5717,
+    "promo_rows": 20206
+  },
+  "rounding_boundaries": {},
+  "errors": [],
+  "result": "PASS"
+}

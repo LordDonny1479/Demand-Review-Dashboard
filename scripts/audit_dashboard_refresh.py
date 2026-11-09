@@ -191,6 +191,7 @@ def main():
     parser.add_argument("--before-comparison", choices=("yoy", "mom"), default="yoy")
     parser.add_argument("--before-period", choices=("base", "comparison"), default="comparison")
     parser.add_argument("--prior-conversions", type=Path)
+    parser.add_argument("--source-manifest", type=Path)
     parser.add_argument("--year", type=int, choices=(2026, 2027), default=2026)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--before-html", type=Path)
@@ -199,6 +200,10 @@ def main():
     paths = mapping.output_paths(args.year)
     configs = mapping.COMPARISON_CONFIGS_BY_YEAR[args.year]
     current = json.loads(paths["public"].read_text(encoding="utf-8"))
+    if not args.source_manifest:
+        default_manifest = ROOT / "data" / f"refresh-source-manifest-{current['META']['refresh_date']}.json"
+        if default_manifest.exists():
+            args.source_manifest = default_manifest
     previous = json.loads(args.before.read_text(encoding="utf-8"))
     if args.before_html:
         verify_archive(args.before_html, previous)
@@ -223,13 +228,14 @@ def main():
     conversion_rows = mapping_rows if args.year == 2026 else [row for cfg in mapping.COMPARISON_CONFIGS.values() for row in mapping.raw_demand_rows(item_by_id, pack_groups, cfg["sheets"])]
     base_lookup = mapping.build_base_pack_lookup(products, conversion_rows)
     mapped = {(row["source_workbook"], row["source_row"]): row for row in mapping_rows}
-    report = {"sources": source_metadata, "comparisons": {}, "spot_checks": []}
+    report = {"sources": source_metadata, "comparisons": {}, "spot_checks": [], "promo_exclusions": []}
     for comparison, cfg in configs.items():
         sales = read_csv(paths["folder"] / f"promo-{comparison}-detail.csv")
         inventory = read_csv(paths["folder"] / f"promo-{comparison}-inventory-detail.csv")
         excluded = read_csv(paths["folder"] / f"promo-{comparison}-excluded-rows.csv")
         included = {(row["source_workbook"], int(row["source_row"])) for row in sales}
         excluded_keys = {(row["source_workbook"], int(row["source_row"])) for row in excluded}
+        excluded_lookup = {(row["source_workbook"], int(row["source_row"])): row for row in excluded}
         expected_included = set()
         source_set = {sheet["workbook"].name for sheet in cfg["sheets"]}
         all_keys = {(source, index) for source in source_set for index in raw_by_source[source]}
@@ -242,6 +248,10 @@ def main():
             valid = mapping.clean(raw["Promo Status"]) in allowed_statuses and quantity > 0 and banner and banner != "Canada"
             product = rec["product_record"]
             valid = valid and product and (product.get("pack") or product.get("is_unspecified_pack")) and raw["Execution Start"] and raw["Execution End"]
+            if mapping.clean(raw["Promo ID"]).upper() in mapping.EXCLUDED_PROMO_IDS:
+                valid = False
+                check(excluded_lookup.get((source, index), {}).get("reason") == "Promo explicitly excluded by user", f"{comparison} explicit promo exclusion {source}/{index}")
+                report["promo_exclusions"].append({"comparison": comparison, "source_workbook": source, "source_row": index, "promo_id": mapping.clean(raw["Promo ID"]), "product_id": mapping.clean(raw["Product ID"]), "source_cases": quantity})
             if valid:
                 expected_included.add((source, index))
         check(included == expected_included, f"{comparison} inclusion filters match raw")
@@ -375,15 +385,25 @@ def main():
         for common in before.keys() & after.keys():
             check(before[common] == after[common], f"approved conversion unchanged {common}")
         report["existing_display_components_unchanged"] = len(before.keys() & after.keys())
-    originals = [
-        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLIWWB_ExcelExport (1).xlsx", mapping.NOVEMBER_2026_XLSX),
-        (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLIWWT_ExcelExport (1).xlsx", mapping.YOY_2025_XLSX),
-        (Path.home() / "Downloads/ExcelExport0.xlsx", mapping.NOVEMBER_2027_XLSX),
-    ]
-    for original, copied in originals:
-        if copied.name not in raw_by_source:
-            continue
-        check(hashlib.sha256(original.read_bytes()).digest() == hashlib.sha256(copied.read_bytes()).digest(), f"{original.name} raw copy unchanged")
+    if args.source_manifest:
+        manifest = json.loads(args.source_manifest.read_text(encoding="utf-8"))
+        expected_sources = {item["file"]: item for item in manifest["sources"]}
+        for source in source_metadata:
+            expected = expected_sources.get(source["file"])
+            check(expected is not None, f"{source['file']} source provenance available")
+            if expected:
+                check(source["sha256"] == expected["sha256"], f"{source['file']} original source hash unchanged")
+        report["source_manifest"] = args.source_manifest.name
+    else:
+        originals = [
+            (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLIWWB_ExcelExport (1).xlsx", mapping.NOVEMBER_2026_XLSX),
+            (Path.home() / "AppData/Local/Temp/EXCEXP_TLS_000JLIWWT_ExcelExport (1).xlsx", mapping.YOY_2025_XLSX),
+            (Path.home() / "Downloads/ExcelExport0.xlsx", mapping.NOVEMBER_2027_XLSX),
+        ]
+        for original, copied in originals:
+            if copied.name not in raw_by_source:
+                continue
+            check(hashlib.sha256(original.read_bytes()).digest() == hashlib.sha256(copied.read_bytes()).digest(), f"{original.name} raw copy unchanged")
     report["dashboard_year"] = args.year
     report.update({"checks": dict(COUNTS), "rounding_boundaries": dict(ROUNDING_BOUNDARIES), "errors": ERRORS, "result": "PASS" if not ERRORS else "FAIL"})
     args.output.parent.mkdir(parents=True, exist_ok=True)

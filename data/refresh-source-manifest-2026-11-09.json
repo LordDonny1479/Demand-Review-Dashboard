@@ -1,0 +1,38 @@
+{
+  "capture_date": "2026-11-09",
+  "sources": [
+    {
+      "file": "DR 2025 - 2026-11-09 (EXCEXP_TLS_000JM0HAO).xlsx",
+      "sha256": "b318d48e6223e1a7535f143e0fdaa02a8362d0726b1c8a6583da02772aca67bb",
+      "origin": "Outlook attachment",
+      "original_filename": "EXCEXP_TLS_000JM0HAO_ExcelExport.xlsx",
+      "email_subject": "[External] Demand Review Dashboard 2025",
+      "received_utc": "2026-11-09T08:05:57Z"
+    },
+    {
+      "file": "DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx",
+      "sha256": "eed435fc6123ad2d9ade2029c8bbdde82caaedfefd66f514f252b9a38ebcadb7",
+      "origin": "Outlook attachment",
+      "original_filename": "EXCEXP_TLS_000JM0HA7_ExcelExport.xlsx",
+      "email_subject": "[External] Demand Review Dashboard 2026",
+      "received_utc": "2026-11-09T08:04:55Z"
+    },
+    {
+      "file": "DR 2027 - 2026-11-09 (ExcelExport0).xlsx",
+      "sha256": "101af11eb81038f7f7df6b11276c038663dfce86f46cf07d79bb5d129151c854",
+      "origin": "User-specified Downloads file, replacement with shipment dates",
+      "original_filename": "ExcelExport0.xlsx"
+    },
+    {
+      "file": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx",
+      "sha256": "9e746a926fe1ccfb3d10c7cc93d6f7bc49618537ffbabd75143a39990f7b14c5",
+      "origin": "Retained October MoM baseline, unchanged"
+    }
+  ],
+  "decisions": {
+    "excluded_promo_ids": ["000JLNZBT"],
+    "reason": "User requested full exclusion of this promo. Jean Coutu's other promos remain included.",
+    "mom_baseline": "Retain the existing October pull",
+    "methodology": "All other mappings, status rules, conversions and date allocation remain unchanged"
+  }
+}

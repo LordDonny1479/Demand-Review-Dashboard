@@ -883,7 +883,7 @@ function TableControls({
 
 function StatsBar({ periodLabels, stats }) {
   const deltaTone = stats.delta >= 0 ? "pos" : "neg";
-  const pct = stats.delta_pct === null ? "-" : `${stats.delta_pct >= 0 ? "+" : ""}${stats.delta_pct}%`;
+  const pct = stats.delta_pct === null ? "-" : `${stats.delta < 0 ? "-" : stats.delta > 0 ? "+" : ""}${Math.abs(stats.delta_pct).toFixed(1)}%`;
 
   return (
     <section className="stats-bar" aria-label="Full-year summary">

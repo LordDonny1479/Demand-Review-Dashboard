@@ -26,16 +26,25 @@ volume table above it.
 
 Raw workbooks are stored in `data/raw`:
 
-- `DR 2025 - 2026-11-03 (EXCEXP_TLS_000JLIWWT).xlsx` for the latest 2025 YoY pull
-- `DR 2026 - 2026-11-03 (EXCEXP_TLS_000JLIWWB).xlsx` for the latest 2026 pull and the 2027 YoY baseline
+- `DR 2025 - 2026-11-09 (EXCEXP_TLS_000JM0HAO).xlsx` from the November 9 scheduled Outlook report
+- `DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx` from the November 9 scheduled Outlook report, also used as the 2027 YoY baseline
 - `DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx` for the preserved October MoM baseline
-- `DR 2027 - 2026-11-03 (ExcelExport0).xlsx` for 2027, including shipment dates; supersedes today's first export without shipment dates
+- `DR 2027 - 2026-11-09 (ExcelExport0).xlsx` from the user-specified Downloads replacement, including shipment dates
 - `Product List 20260629 (2).xlsx`
 - `Market List.xlsx`
 
 Approved market alias: `CG-LCL` maps to `Loblaw`. This retains the two promotions
 that moved from `NA-LOBLAWS` to `CG-LCL` in the October pull. Original reports
 and the market mapping workbook remain unchanged.
+
+Promo `000JLNZBT` is explicitly excluded from every year, comparison, display mode,
+inventory table and promo drilldown at the user's request. Other Jean Coutu promos
+remain included. The supplied raw workbooks are preserved unchanged; excluded rows
+and their reasons remain in the audit CSVs.
+
+`data/refresh-source-manifest-2026-11-09.json` records the original source hashes,
+email report names and receipt dates, and the frozen October baseline hash. It
+does not contain signed download links or email credentials.
 
 Generated dashboard data is written to:
 
@@ -110,8 +119,8 @@ The new Fed Coop promo's 76 DRPs therefore contribute 1,824 blended cases and
 ```bash
 node tests/transform.test.js
 python -m unittest discover -s tests -p test_builder.py
-python scripts/audit_dashboard_refresh.py --year 2026 --before outputs/refresh-2026-11-03/dashboard-2026-before.json --before-comparison mom --before-period base --prior-conversions outputs/refresh-2026-11-03/conversions-2026-before.csv --output data/refresh-audit-2026-11-03.json
-python scripts/audit_dashboard_refresh.py --year 2027 --before public/data/promo-dashboard-data.json --prior-conversions outputs/refresh-2026-11-03/conversions-2027-before.csv --output data/2027/refresh-audit-2026-11-03.json
+python scripts/audit_dashboard_refresh.py --year 2026 --before outputs/email-refresh-2026-11-09/dashboard-2026-before.json --before-comparison mom --before-period base --prior-conversions outputs/email-refresh-2026-11-09/conversions-2026-before.csv --source-manifest data/refresh-source-manifest-2026-11-09.json --output data/refresh-audit-2026-11-09.json
+python scripts/audit_dashboard_refresh.py --year 2027 --before public/data/promo-dashboard-data.json --prior-conversions outputs/email-refresh-2026-11-09/conversions-2027-before.csv --source-manifest data/refresh-source-manifest-2026-11-09.json --output data/2027/refresh-audit-2026-11-09.json
 ```
 
 The audits independently reconcile source filters, quantities, conversion components,

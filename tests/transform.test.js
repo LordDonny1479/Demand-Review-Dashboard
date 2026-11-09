@@ -4,8 +4,8 @@ import fs from "node:fs";
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const datasets = [read("public/data/promo-dashboard-data.json"), read("public/data/promo-dashboard-data-2027.json")];
 const expected = {
-  2026: { yoy: { blended: [1491225, 1366566], separate: [1171192, 1076276] }, mom: { blended: [1394725, 1366566], separate: [1099579, 1076276] } },
-  2027: { yoy: { blended: [1366566, 1194860], separate: [1076276, 935766] } },
+  2026: { yoy: { blended: [1491225, 1389077], separate: [1171192, 1099267] }, mom: { blended: [1394725, 1389077], separate: [1099579, 1099267] } },
+  2027: { yoy: { blended: [1389077, 1323593], separate: [1099267, 1066295] } },
 };
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const key = (...parts) => parts.join("\u001f");
@@ -64,11 +64,12 @@ for (const { META, MONTHS, RAW } of datasets) {
   const year = META.dashboard_year;
   assert.deepEqual(MONTHS, months);
   assert.equal(META.refresh_month, "November");
-  assert.equal(META.refresh_date, "2026-11-03");
+  assert.equal(META.refresh_date, "2026-11-09");
   assert.equal(META.methodology.volume_source, "Product-level Fcst Inc Cases");
   assert.equal(META.unconverted_display_products, 0);
   assert.deepEqual(META.methodology.market_overrides, { "CG-LCL": "Loblaw" });
   assert.deepEqual(META.methodology.rollup_excluded_banners, ["Amazon", "Costco"]);
+  assert.deepEqual(META.methodology.excluded_promo_ids, ["000JLNZBT"]);
   assert.ok(!RAW.all_banner_order.includes("Canada"));
   assert.ok(RAW.banner_order.includes("Amazon") && RAW.banner_order.includes("Costco"));
   assert.equal(RAW.default_mode, "blended");
@@ -80,6 +81,9 @@ for (const { META, MONTHS, RAW } of datasets) {
     assert.equal(comparison.available, true);
     for (const [mode, [base, current]] of Object.entries(expectedModes)) {
       const data = comparison.modes[mode];
+      assert.ok(data.promo_rows.every((r) => r.promo_id !== "000JLNZBT"));
+      assert.ok(data.inventory.promo_rows.every((r) => r.promo_id !== "000JLNZBT"));
+      assert.ok(data.retailer_totals.some((r) => r.label === "Jean Coutu" && r.fy26 > 0));
       assert.equal(data.stats.fy25, base);
       assert.equal(data.stats.fy26, current);
       assert.equal(data.stats.delta, current - base);
