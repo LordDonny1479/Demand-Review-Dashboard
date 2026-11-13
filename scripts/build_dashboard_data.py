@@ -14,10 +14,11 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
-YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-09 (EXCEXP_TLS_000JM0HAO).xlsx"
+YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx"
 OCTOBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx"
-NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx"
-NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-09 (ExcelExport0).xlsx"
+NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx"
+PREVIOUS_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-09 (ExcelExport0).xlsx"
+NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-13 (ExcelExport0).xlsx"
 PRODUCT_XLSX = RAW_DIR / "Product List 20260629 (2).xlsx"
 MARKET_XLSX = RAW_DIR / "Market List.xlsx"
 
@@ -97,6 +98,19 @@ COMPARISON_CONFIGS_BY_YEAR = {
                 "base_stat": "FY 2026 Cases", "comparison_stat": "FY 2027 Cases",
                 "delta": "Delta", "delta_stat": "YoY Delta Cases", "pct_stat": "YoY %",
                 "legend": "Grey = 2026 | Bold = 2027 | Full Year delta includes %",
+            },
+        },
+        "mom": {
+            "label": "MoM",
+            "sheets": [
+                {"workbook": PREVIOUS_2027_XLSX, "name": "Rebates", "period_key": "base", "label": "Nov 9", "short_label": "Nov 9", "actual_year": 2027},
+                {"workbook": NOVEMBER_2027_XLSX, "name": "Rebates", "period_key": "comparison", "label": "Nov 13", "short_label": "Nov 13", "actual_year": 2027},
+            ],
+            "period_labels": {
+                "base": "Nov 9", "comparison": "Nov 13", "base_short": "Nov 9", "comparison_short": "Nov 13",
+                "base_stat": "Nov 9 Pull Cases", "comparison_stat": "Nov 13 Pull Cases",
+                "delta": "Change", "delta_stat": "MoM Change Cases", "pct_stat": "MoM %",
+                "legend": "Grey = Nov 9 pull | Bold = Nov 13 pull | Full Year change includes %",
             },
         },
     },
@@ -2014,7 +2028,7 @@ def build_outputs(dashboard_year=2026):
     summary = {
         "dashboard_year": dashboard_year,
         "refresh_month": "November",
-        "refresh_date": "2026-11-09",
+        "refresh_date": "2026-11-13",
         "generated_from": {
             "demand_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
             "yoy_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
@@ -2039,7 +2053,7 @@ def build_outputs(dashboard_year=2026):
             "visible_banner_tabs": visible_banner_order,
             "market_mapping": "Retailer/customer names are mapped from Market List.xlsx",
             "market_overrides": MARKET_OVERRIDES,
-            "mom_comparison": "November pull versus the October pull previously in the site; the same product, market, status, date, and display-conversion methodology applies" if mom_sources else comparison_dashboards["mom"]["reason"],
+            "mom_comparison": f"{comparison_configs['mom']['period_labels']['comparison']} pull versus the {comparison_configs['mom']['period_labels']['base']} pull previously in the site; the same product, market, status, date, and display-conversion methodology applies" if mom_sources else comparison_dashboards["mom"]["reason"],
             "site_excluded_banners": sorted(SITE_EXCLUDED_BANNERS),
             "excluded_promo_ids": sorted(EXCLUDED_PROMO_IDS),
             "rollup_excluded_banners": sorted(ROLLUP_EXCLUDED_BANNERS),

@@ -4,8 +4,8 @@ import fs from "node:fs";
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const datasets = [read("public/data/promo-dashboard-data.json"), read("public/data/promo-dashboard-data-2027.json")];
 const expected = {
-  2026: { yoy: { blended: [1491225, 1389077], separate: [1171192, 1099267] }, mom: { blended: [1394725, 1389077], separate: [1099579, 1099267] } },
-  2027: { yoy: { blended: [1389077, 1323593], separate: [1099267, 1066295] } },
+  2026: { yoy: { blended: [1491225, 1394655], separate: [1171192, 1104575] }, mom: { blended: [1394725, 1394655], separate: [1099579, 1104575] } },
+  2027: { yoy: { blended: [1394655, 1343655], separate: [1104575, 1044600] }, mom: { blended: [1323593, 1343655], separate: [1066295, 1044600] } },
 };
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const key = (...parts) => parts.join("\u001f");
@@ -64,7 +64,7 @@ for (const { META, MONTHS, RAW } of datasets) {
   const year = META.dashboard_year;
   assert.deepEqual(MONTHS, months);
   assert.equal(META.refresh_month, "November");
-  assert.equal(META.refresh_date, "2026-11-09");
+  assert.equal(META.refresh_date, "2026-11-13");
   assert.equal(META.methodology.volume_source, "Product-level Fcst Inc Cases");
   assert.equal(META.unconverted_display_products, 0);
   assert.deepEqual(META.methodology.market_overrides, { "CG-LCL": "Loblaw" });
@@ -124,13 +124,25 @@ for (const { META, MONTHS, RAW } of datasets) {
 const [current, next] = datasets;
 assert.equal(current.RAW.comparisons.mom.period_labels.base, "October");
 assert.equal(current.RAW.comparisons.mom.period_labels.comparison, "November");
-assert.equal(next.RAW.comparisons.mom.available, false);
-assert.deepEqual(next.RAW.comparisons.mom.modes, {});
+assert.equal(next.RAW.comparisons.mom.available, true);
+assert.equal(next.RAW.comparisons.mom.period_labels.base, "Nov 9");
+assert.equal(next.RAW.comparisons.mom.period_labels.comparison, "Nov 13");
 for (const mode of ["blended", "separate"]) {
   const a = current.RAW.comparisons.yoy.modes[mode];
   const b = next.RAW.comparisons.yoy.modes[mode];
   assert.equal(a.stats.fy26, b.stats.fy25);
   assert.equal(current.RAW.comparisons.mom.modes[mode].stats.fy26, a.stats.fy26);
+  assert.equal(next.RAW.comparisons.mom.modes[mode].stats.fy26, b.stats.fy26);
+  for (const row of b.retailer_totals) {
+    const mom = next.RAW.comparisons.mom.modes[mode].retailer_totals.find((r) => r.label === row.label);
+    if (!mom) {
+      assert.equal(row.fy26, 0);
+      assert.deepEqual(row.m26, Array(12).fill(0));
+      continue;
+    }
+    assert.deepEqual(mom.m26, row.m26);
+    assert.equal(mom.fy26, row.fy26);
+  }
   for (const row of a.retailer_totals) {
     const baseline = b.retailer_totals.find((r) => r.label === row.label);
     if (!baseline) { assert.equal(row.fy26, 0); continue; }

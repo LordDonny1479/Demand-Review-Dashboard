@@ -30,6 +30,16 @@ class Book:
 
 
 class BuilderTests(unittest.TestCase):
+    def test_2027_mom_uses_distinct_frozen_and_current_pulls(self):
+        mom = b.COMPARISON_CONFIGS_BY_YEAR[2027]["mom"]
+        self.assertEqual([s["actual_year"] for s in mom["sheets"]], [2027, 2027])
+        self.assertEqual([s["period_key"] for s in mom["sheets"]], ["base", "comparison"])
+        self.assertEqual(mom["sheets"][0]["workbook"], b.PREVIOUS_2027_XLSX)
+        self.assertEqual(mom["sheets"][1]["workbook"], b.NOVEMBER_2027_XLSX)
+        self.assertNotEqual(b.PREVIOUS_2027_XLSX, b.NOVEMBER_2027_XLSX)
+        self.assertEqual(mom["period_labels"]["base"], "Nov 9")
+        self.assertEqual(mom["period_labels"]["comparison"], "Nov 13")
+
     def parse(self, headers, row):
         with patch.object(b, "load_workbook", return_value=Book(Sheet(headers, row))):
             return b.raw_demand_rows({}, {}, [{"workbook": Path("test.xlsx"), "name": "Rebates", "actual_year": 2027, "period_key": "comparison", "label": "2027"}])[0]

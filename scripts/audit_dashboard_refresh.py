@@ -190,6 +190,8 @@ def main():
     parser.add_argument("--before", type=Path, required=True)
     parser.add_argument("--before-comparison", choices=("yoy", "mom"), default="yoy")
     parser.add_argument("--before-period", choices=("base", "comparison"), default="comparison")
+    parser.add_argument("--baseline-target", choices=("yoy", "mom"), default="mom")
+    parser.add_argument("--current-2026", type=Path)
     parser.add_argument("--prior-conversions", type=Path)
     parser.add_argument("--source-manifest", type=Path)
     parser.add_argument("--year", type=int, choices=(2026, 2027), default=2026)
@@ -364,7 +366,8 @@ def main():
         for retailer in ("Walmart", "Canadian Tire", "Amazon", "Costco"):
             row = next(r for r in current["RAW"]["comparisons"][comparison]["modes"]["blended"]["retailer_totals"] if r["label"] == retailer)
             report["spot_checks"].append({"comparison": comparison, "retailer": retailer, "base_cases": row["fy25"], "current_cases": row["fy26"], "change": row["fy26"] - row["fy25"], "current_months": row["m26"]})
-    report["baseline_vectors_checked"] = compare_baseline(previous, current, "mom" if args.year == 2026 else "yoy", args.before_comparison, args.before_period)
+    report["baseline_vectors_checked"] = compare_baseline(previous, current, args.baseline_target, args.before_comparison, args.before_period)
+    report["baseline_target_comparison"] = args.baseline_target
     report["baseline_source_comparison"] = args.before_comparison
     report["baseline_source_period"] = args.before_period
     check(json.loads(paths["dashboard"].read_text(encoding="utf-8")) == current["RAW"], "generated YoY JSON matches public payload")
@@ -372,7 +375,23 @@ def main():
     check(json.loads(paths["summary"].read_text(encoding="utf-8")) == current["META"], "summary matches public payload")
     if args.year == 2027:
         mom = current["RAW"]["comparisons"]["mom"]
-        check(mom["available"] is False and mom["modes"] == {}, "First-pull MoM unavailable, not zero-valued")
+        check(mom["available"] is True and set(mom["modes"]) == {"blended", "separate"}, "2027 MoM populated in both display modes")
+        if args.current_2026:
+            current_2026 = json.loads(args.current_2026.read_text(encoding="utf-8"))
+            report["cross_page_2026_vectors_checked"] = compare_baseline(current_2026, current, "yoy", "yoy", "comparison")
+        for mode in ("blended", "separate"):
+            for section in (None, "inventory"):
+                yoy_mode = current["RAW"]["comparisons"]["yoy"]["modes"][mode]
+                mom_mode = mom["modes"][mode]
+                if section:
+                    yoy_mode, mom_mode = yoy_mode[section], mom_mode[section]
+                for kind, key_fn in (("retailer_totals", lambda r: r["label"]), ("promo_rows", lambda r: (*dimensions(r), r["promo_id"]))):
+                    if kind not in yoy_mode:
+                        continue
+                    yoy_values = {key_fn(r): (*r["m26"], r["fy26"]) for r in yoy_mode[kind]}
+                    mom_values = {key_fn(r): (*r["m26"], r["fy26"]) for r in mom_mode[kind]}
+                    for key in yoy_values.keys() | mom_values.keys():
+                        check(yoy_values.get(key, (0,) * 13) == mom_values.get(key, (0,) * 13), f"2027 current pull matches across comparisons {mode}/{section}/{kind}/{key}")
     for comparison in configs:
         check(current["META"]["comparisons"][comparison]["unconverted_display_products"] == 0, f"{comparison} all displays converted")
     prior_conversion_file = args.prior_conversions or args.before.parent / "october-conversions-before.csv"

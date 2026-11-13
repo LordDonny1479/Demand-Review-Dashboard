@@ -2,8 +2,9 @@
 
 Sites dashboard for reviewing Tim Hortons CPG promotional forecast incremental
 cases for two dashboard years. The 2026 dashboard compares 2026 against 2025
-and November against October. The 2027 dashboard compares the first 2027 pull
-against the latest 2026 pull; its MoM views remain unavailable until the next pull.
+and November against October. The 2027 dashboard compares the latest 2027 pull
+against the latest 2026 pull; its MoM views compare the November 13 pull against
+the November 9 pull previously published in the site.
 The top-right year selector switches between `/` (2026) and `/2027`.
 
 The dashboard is built from embedded generated data. There is no upload control
@@ -26,10 +27,11 @@ volume table above it.
 
 Raw workbooks are stored in `data/raw`:
 
-- `DR 2025 - 2026-11-09 (EXCEXP_TLS_000JM0HAO).xlsx` from the November 9 scheduled Outlook report
-- `DR 2026 - 2026-11-09 (EXCEXP_TLS_000JM0HA7).xlsx` from the November 9 scheduled Outlook report, also used as the 2027 YoY baseline
+- `DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx` from the November 13 scheduled Outlook report
+- `DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx` from the November 13 scheduled Outlook report, also used as the 2027 YoY baseline
 - `DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx` for the preserved October MoM baseline
-- `DR 2027 - 2026-11-09 (ExcelExport0).xlsx` from the user-specified Downloads replacement, including shipment dates
+- `DR 2027 - 2026-11-13 (ExcelExport0).xlsx` from Downloads, including shipment dates, for the current 2027 pull
+- `DR 2027 - 2026-11-09 (ExcelExport0).xlsx` preserved unchanged as the 2027 MoM baseline
 - `Product List 20260629 (2).xlsx`
 - `Market List.xlsx`
 
@@ -42,8 +44,8 @@ inventory table and promo drilldown at the user's request. Other Jean Coutu prom
 remain included. The supplied raw workbooks are preserved unchanged; excluded rows
 and their reasons remain in the audit CSVs.
 
-`data/refresh-source-manifest-2026-11-09.json` records the original source hashes,
-email report names and receipt dates, and the frozen October baseline hash. It
+`data/refresh-source-manifest-2026-11-13.json` records the original source hashes,
+email report names and receipt dates, and both frozen baseline hashes. It
 does not contain signed download links or email credentials.
 
 Generated dashboard data is written to:
@@ -80,6 +82,7 @@ The builder:
 - includes 2025 rows with `Closed` or `Committed` promo status;
 - includes 2026 and 2027 rows with `Closed`, `Planned`, or `Committed` promo status;
 - compares YoY as the dashboard year less the preceding year and 2026 MoM as November less October;
+- compares 2027 MoM as the November 13 pull less the November 9 pull, using the actual pull dates in table headings and summary tiles;
 - reads fields by header name, using the last `Fcst Inc Cases` column where the older layout repeats the label; it does not use `Fcst Inc` (sales value) or add overlapping cases;
 - uses `Execution Start` through `Execution End`;
 - pro-rates cases into calendar months by inclusive execution days;
@@ -119,8 +122,8 @@ The new Fed Coop promo's 76 DRPs therefore contribute 1,824 blended cases and
 ```bash
 node tests/transform.test.js
 python -m unittest discover -s tests -p test_builder.py
-python scripts/audit_dashboard_refresh.py --year 2026 --before outputs/email-refresh-2026-11-09/dashboard-2026-before.json --before-comparison mom --before-period base --prior-conversions outputs/email-refresh-2026-11-09/conversions-2026-before.csv --source-manifest data/refresh-source-manifest-2026-11-09.json --output data/refresh-audit-2026-11-09.json
-python scripts/audit_dashboard_refresh.py --year 2027 --before public/data/promo-dashboard-data.json --prior-conversions outputs/email-refresh-2026-11-09/conversions-2027-before.csv --source-manifest data/refresh-source-manifest-2026-11-09.json --output data/2027/refresh-audit-2026-11-09.json
+python scripts/audit_dashboard_refresh.py --year 2026 --before outputs/email-refresh-2026-11-13/dashboard-2026-before.json --before-comparison mom --before-period base --prior-conversions outputs/email-refresh-2026-11-13/conversions-2026-before.csv --source-manifest data/refresh-source-manifest-2026-11-13.json --output data/refresh-audit-2026-11-13.json
+python scripts/audit_dashboard_refresh.py --year 2027 --before outputs/email-refresh-2026-11-13/dashboard-2027-before.json --current-2026 public/data/promo-dashboard-data.json --prior-conversions outputs/email-refresh-2026-11-13/conversions-2027-before.csv --source-manifest data/refresh-source-manifest-2026-11-13.json --output data/2027/refresh-audit-2026-11-13.json
 ```
 
 The audits independently reconcile source filters, quantities, conversion components,

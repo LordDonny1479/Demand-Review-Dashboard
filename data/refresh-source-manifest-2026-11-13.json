@@ -1,0 +1,41 @@
+{
+  "refresh_date": "2026-11-13",
+  "sources": [
+    {
+      "file": "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx",
+      "sha256": "4f49ab6ea55fce6703f8cf092b18c3008cbc863fa0760f062d91c55670e29030",
+      "origin": "Outlook: Demand Review Dashboard 2025, received 2026-11-13T08:39:45Z",
+      "role": "Current 2025 YoY source"
+    },
+    {
+      "file": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+      "sha256": "6db95d3d833e6be731bbe012f44af696c478797168ce5662f93af7a4b67ba2fc",
+      "origin": "Outlook: Demand Review Dashboard 2026, received 2026-11-13T11:36:52Z",
+      "role": "Current 2026 forecast in both dashboards"
+    },
+    {
+      "file": "DR 2027 - 2026-11-13 (ExcelExport0).xlsx",
+      "sha256": "3faf06d644fa935361a4209a3abb219a58dd8a33c3b4a5254bcde520119c1316",
+      "origin": "Downloads/ExcelExport0.xlsx, report run date 2026-11-13",
+      "role": "Current 2027 forecast for YoY and MoM"
+    },
+    {
+      "file": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx",
+      "sha256": "9e746a926fe1ccfb3d10c7cc93d6f7bc49618537ffbabd75143a39990f7b14c5",
+      "origin": "Unchanged October pull already loaded in the site",
+      "role": "Frozen 2026 MoM baseline"
+    },
+    {
+      "file": "DR 2027 - 2026-11-09 (ExcelExport0).xlsx",
+      "sha256": "101af11eb81038f7f7df6b11276c038663dfce86f46cf07d79bb5d129151c854",
+      "origin": "2027 current pull in Sites version 34 before this refresh",
+      "role": "Frozen 2027 MoM baseline"
+    }
+  ],
+  "decisions": [
+    "Retain the October 2026 MoM baseline unchanged.",
+    "Use the previously published November 9 2027 pull as the 2027 MoM baseline.",
+    "Keep the user-approved exclusion of promo 000JLNZBT while retaining other Jean Coutu promos.",
+    "Preserve all approved product, retailer, display conversion, status, proration, and inventory methodology."
+  ]
+}
