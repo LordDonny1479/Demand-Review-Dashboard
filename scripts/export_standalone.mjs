@@ -26,7 +26,8 @@ function escapeInlineScript(value) {
 
 const output = path.resolve(ROOT, readArg("--output", DEFAULT_OUTPUT));
 const title = readArg("--title", "TH CPG Demand Review Dashboard");
-const dataPath = path.resolve(ROOT, readArg("--data", "public/data/promo-dashboard-data.json"));
+const totalForecast = readArg("--view", "promo") === "total-forecast";
+const dataPath = path.resolve(ROOT, readArg("--data", totalForecast ? "public/data/total-forecast-2027.json" : "public/data/promo-dashboard-data.json"));
 const cssPath = path.join(ROOT, "app", "globals.css");
 
 const [dashboardJson, css] = await Promise.all([
@@ -35,7 +36,7 @@ const [dashboardJson, css] = await Promise.all([
 ]);
 
 const archiveYear = JSON.parse(dashboardJson).META?.dashboard_year || 2026;
-const archiveDataUrl = archiveYear === 2027 ? "/data/promo-dashboard-data-2027.json" : "/data/promo-dashboard-data.json";
+const archiveDataUrl = totalForecast ? "/data/total-forecast-2027.json" : archiveYear === 2027 ? "/data/promo-dashboard-data-2027.json" : "/data/promo-dashboard-data.json";
 
 const vitePackage = await fs.realpath(path.join(ROOT, "node_modules", "vite", "package.json"));
 const viteRequire = createRequire(vitePackage);
@@ -67,7 +68,7 @@ const layoutFonts = `${fontStyles.join("\n")}\n:root { --font-geist-sans: 'Geist
 const entry = `
 import React from "react";
 import { createRoot } from "react-dom/client";
-import DemandDashboard from "./app/demand-dashboard.jsx";
+import DemandDashboard from ${JSON.stringify(totalForecast ? "./app/total-forecast-dashboard.jsx" : "./app/demand-dashboard.jsx")};
 
 const embeddedData = document.getElementById("dashboard-data").textContent;
 const nativeFetch = window.fetch.bind(window);

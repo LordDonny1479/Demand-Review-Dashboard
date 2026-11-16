@@ -7,6 +7,42 @@ against the latest 2026 pull; its MoM views compare the November 13 pull against
 the November 9 pull previously published in the site.
 The top-right year selector switches between `/` (2026) and `/2027`.
 
+## 2027 Total Forecast
+
+The adjacent `2027 Total Forecast` button opens `/2027/total-forecast`.
+This separate all-Canada comparison includes Amazon and Costco. It does not
+refresh or alter the promotional YoY/MoM datasets or their retailer exclusions.
+
+- Exceedra: Jan-Dec 2027 `Sales Fcst DU` from the SKU breakout in `ExcelExport0.xlsx`.
+  MPG parent rows are controls only, never added to their SKU detail.
+- Demand Review: Canada rows from `Forecast!AL:AW` in `TDL SKU Mix_Case Comp_2027.xlsx`.
+  `AX` is checked against the twelve months, not added again. Negative adjustments
+  are retained. This source is already blended into regular cases.
+- Exceedra displays use the existing approved SKU-specific conversions. There
+  is no separate-display mode for this view, at the user's request.
+- Delta is Demand Review less Exceedra. Monthly columns, quarter/range controls,
+  zero filtering, and group/MPG expansion follow the existing table format.
+- Fifteen Budget TLS innovation SKUs (146,343.194487 cases) remain in a separate
+  unassigned section. The 4,000 cases from the GBR/ORG12ct/FVC10ct display remain
+  in a separate pending-allocation section. Both are included in full totals.
+
+The original Exceedra workbook and the Canada case forecast snapshot are stored
+in `data/total-forecast/raw/`. The full SKU Mix workbook is archived locally in
+`outputs/total-forecast-2026-11-15/sources/`; only the relevant Canada forecast
+fields are copied into Git, not its unrelated financial and historical sheets.
+The source manifest records both original hashes and the snapshot hash.
+
+```bash
+python scripts/build_total_forecast_data.py
+python scripts/audit_total_forecast.py --sku-mix "outputs/total-forecast-2026-11-15/sources/TDL SKU Mix_Case Comp_2027.xlsx"
+python -m unittest discover -s tests -p "test*.py"
+node scripts/export_standalone.mjs --view total-forecast --data public/data/total-forecast-2027.json --output outputs/total-forecast-2026-11-15/archives/Total_Forecast_2027.html
+```
+
+For a new SKU Mix source, run the builder with `--capture-demand <workbook>`
+after updating the pinned Exceedra file and reviewing new mapping exceptions.
+The original promo payload hashes must remain unchanged for this comparison build.
+
 The dashboard is built from embedded generated data. There is no upload control
 in the site.
 

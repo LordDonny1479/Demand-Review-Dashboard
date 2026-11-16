@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "checks": {
+    "checks": 18619,
+    "table_rows": 97
+  },
+  "sources": {
+    "Exceedra": "7bb4affb5f33e809f8218fe6889d3bd251139442baa7517ee95a5cb53aca8c3d",
+    "Demand Review": "5b962f61a85babebc1bd9fb8a82a35d822d41ac51884a03ffe9a6e879aeb81f7"
+  },
+  "exceedra_parent_rows": 82,
+  "exceedra_sku_rows": 192,
+  "demand_canada_rows": 357,
+  "detail_rows": 4152,
+  "exact_totals": {
+    "Exceedra": 7692408.933333334,
+    "Demand Review": 7500411.200572296
+  },
+  "displayed_stats": {
+    "fy25": 7692409,
+    "fy26": 7500411,
+    "delta": -191998,
+    "delta_pct": -2.5,
+    "banners": 62
+  },
+  "pending_display_cases": 4000,
+  "unassigned_innovation_cases": 146343.1944869274,
+  "negative_cells_retained": 15,
+  "existing_promo_datasets_unchanged": true,
+  "errors": []
+}

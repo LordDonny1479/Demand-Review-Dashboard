@@ -159,14 +159,14 @@ function showsInventoryTable(activeTab) {
     activeTab === MOM_GROUP_TAB;
 }
 
-function quarterForRange(start, end) {
+export function quarterForRange(start, end) {
   const match = QUARTER_OPTIONS.find(
     (option) => option.value !== "custom" && option.start === start && option.end === end,
   );
   return match?.value || "custom";
 }
 
-function selectedPeriodLabel(months, start, end, quarterSelection) {
+export function selectedPeriodLabel(months, start, end, quarterSelection) {
   if (quarterSelection === "all") return "FULL YEAR";
   if (["q1", "q2", "q3", "q4"].includes(quarterSelection)) return quarterSelection.toUpperCase();
   const startLabel = months[start] || "Jan";
@@ -738,24 +738,29 @@ export default function DemandDashboard({ dashboardYear = 2026 }) {
   );
 }
 
-function DashboardHeader({ dashboardYear, message }) {
+export function DashboardHeader({ dashboardYear, message, totalForecast = false }) {
   return (
     <header className="promo-header">
       <div className="header-copy">
-        <h1>TH CPG - Promotional Fcst Inc Cases Demand Review ({dashboardYear})</h1>
+        <h1>{totalForecast ? "TH CPG - Total Forecast Comparison" : "TH CPG - Promotional Fcst Inc Cases Demand Review"} ({dashboardYear})</h1>
         <p>{message}</p>
       </div>
+      <div className="header-actions">
       <nav className="year-selector" aria-label="Dashboard year">
         {[2026, 2027].map((year) => (
           <a
             key={year}
             href={year === 2026 ? "/" : "/2027"}
-            aria-current={year === dashboardYear ? "page" : undefined}
+            aria-current={!totalForecast && year === dashboardYear ? "page" : undefined}
           >
             {year} Dashboard
           </a>
         ))}
       </nav>
+      <a className="forecast-view-link" href="/2027/total-forecast" aria-current={totalForecast ? "page" : undefined}>
+        2027 Total Forecast
+      </a>
+      </div>
     </header>
   );
 }
@@ -784,7 +789,7 @@ function ComparisonToggle({ comparisonKey, onChange, momAvailable = true }) {
   );
 }
 
-function TableControls({
+export function TableControls({
   hideZeroChanges,
   monthEnd,
   months,
@@ -881,7 +886,7 @@ function TableControls({
   );
 }
 
-function StatsBar({ periodLabels, stats }) {
+export function StatsBar({ periodLabels, stats, countLabel = "Banners" }) {
   const deltaTone = stats.delta >= 0 ? "pos" : "neg";
   const pct = stats.delta_pct === null ? "-" : `${stats.delta < 0 ? "-" : stats.delta > 0 ? "+" : ""}${Math.abs(stats.delta_pct).toFixed(1)}%`;
 
@@ -891,7 +896,7 @@ function StatsBar({ periodLabels, stats }) {
       <Stat label={periodLabels.comparison_stat} value={formatNumber(stats.fy26)} />
       <Stat className={deltaTone} label={periodLabels.delta_stat} value={formatSigned(stats.delta)} />
       <Stat className={deltaTone} label={periodLabels.pct_stat} value={pct} />
-      <Stat label="Banners" value={formatNumber(stats.banners)} />
+      <Stat label={countLabel} value={formatNumber(stats.banners)} />
     </section>
   );
 }
@@ -1091,7 +1096,7 @@ function prepareVisibleRows(rows, expandedGroups, tabId) {
   return visibleRows;
 }
 
-function DataTable({
+export function DataTable({
   expandedGroups,
   hideZeroChanges,
   labelHeader,
@@ -1100,6 +1105,7 @@ function DataTable({
   retailerRollup,
   rows,
   signedValues = false,
+  showNewLabel = true,
   summaryLabel,
   tabId,
   toggleGroup,
@@ -1142,6 +1148,7 @@ function DataTable({
                     key={month.label}
                     monthIndex={month.index}
                     signedValues={signedValues}
+                    showNewLabel={showNewLabel}
                   />
                 ))}
                 <MonthCells
@@ -1157,6 +1164,7 @@ function DataTable({
                   }
                   fullYear
                   signedValues={signedValues}
+                  showNewLabel={showNewLabel}
                 />
               </tr>
           ))}
@@ -1217,10 +1225,10 @@ function signedValueClass(value, signedValues) {
   return value > 0 ? " inventory-build-value" : " inventory-burn-value";
 }
 
-function MonthCells({ base, comparison, fullYear = false, monthIndex = null, signedValues = false }) {
+function MonthCells({ base, comparison, fullYear = false, monthIndex = null, signedValues = false, showNewLabel = true }) {
   const boundaryClass = fullYear || monthIndex !== null ? (fullYear ? " fy-boundary" : " month-boundary") : "";
   const endClass = fullYear ? " fy-end" : " month-end";
-  const showNewLabel = !signedValues;
+  showNewLabel = showNewLabel && !signedValues;
 
   return (
     <>

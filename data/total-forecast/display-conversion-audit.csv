@@ -1,0 +1,41 @@
+source_row,description,source_mpg,target_mpg,product_group,cases_per_reported_unit,status
+22,TDL GRANOLA BAR BC/DC/SC DISP 56/5 EA,GRANOLA BAR 56/5EA,Granola Bar 12/5/30g,Granola,4.666666666666667,Approved conversion
+40,TDL HOT CHOCOLATE 1/2 DRP 144/1.5 KG,HB HOT CHOCOLATE 144/1.5KG,HB Hot Chocolate 6/1.5kg,Hot Chocolate,24.0,Approved conversion
+42,TDL HOT CHOCOLATE 1/2 DRP 240/500 GR,HB HOT CHOCOLATE 240/500GR,HB Hot Chocolate 12/500g,Hot Chocolate,20.0,Approved conversion
+43,TDL ORG/CANDY HOT CHOC 1/2 DRP 240/500 G,HB HOT CHOCOLATE 240/500GR,HB Hot Chocolate 12/500g,Hot Chocolate,10.0,Approved conversion
+43,TDL ORG/CANDY HOT CHOC 1/2 DRP 240/500 G,HB HOT CHOCOLATE 240/500GR,HB Hot Chocolate 12/450g,Hot Chocolate,10.0,Approved conversion
+45,TDL ORG/CANDY HOT CHOC DISPLAY 36/500 GR,HB HOT CHOCOLATE 36/500GR,HB Hot Chocolate 12/500g,Hot Chocolate,1.5,Approved conversion
+45,TDL ORG/CANDY HOT CHOC DISPLAY 36/500 GR,HB HOT CHOCOLATE 36/500GR,HB Hot Chocolate 12/450g,Hot Chocolate,1.5,Approved conversion
+46,TDL ORIGINAL HOT CHOC DISPLAY 36/500 GR,HB HOT CHOCOLATE 36/500GR,HB Hot Chocolate 12/500g,Hot Chocolate,3.0,Approved conversion
+50,*TDL ORIG/CRML/FV HC KCUPDISPLAY 48/10CT,HB HOT CHOCOLATE 48/10CT,HB Hot Chocolate 6/10ct,Hot Chocolate,8.0,Approved conversion
+64,TDL HOT BEVERAGE MIX DISPLAYER 36/1 EA,HB MIX DISPLAYER 36/1EA,HB Hot Chocolate 12/500g,Hot Chocolate,1.5,Approved conversion
+64,TDL HOT BEVERAGE MIX DISPLAYER 36/1 EA,HB MIX DISPLAYER 36/1EA,HB Hot Chocolate 5/8ct,Hot Chocolate,1.8,Approved conversion
+64,TDL HOT BEVERAGE MIX DISPLAYER 36/1 EA,HB MIX DISPLAYER 36/1EA,HB Cappuccino 5/8ct,Sweet & Creamy,1.8,Approved conversion
+66,TDL HOT CHOC/FVC 1/2 DRP 150/1 EA,HB MIX DRP 150/1EA,HB Hot Chocolate 6/1.5kg,Hot Chocolate,15.0,Approved conversion
+66,TDL HOT CHOC/FVC 1/2 DRP 150/1 EA,HB MIX DRP 150/1EA,HB Cappuccino 6/1kg,Sweet & Creamy,10.0,Approved conversion
+95,TDL INSTANT MED/DR/DCF 1/2 DRP 288/100GR,INSTANT COFFEE 288/100GR,Instant Coffee 12/100g,Instant,24.0,Approved conversion
+97,TDL INSTANT COFFEE MEDIUM DISPLY36/100GR,INSTANT COFFEE 36/100GR,Instant Coffee 12/100g,Instant,3.0,Approved conversion
+115,TDL NCOMP DISPLAY 32/10 CT,NCOMP 32/10CT,NComp 10/10ct,Nespresso,3.2,Approved conversion
+121,POPEYES BR+SH SAUCE 1/2 DRP 240/473 ML,SAUCES 240/473 ML,Sauces 6/473ml,Sauces,40.0,Approved conversion
+137,TDL COFFEE FINE GRIND 1/2 DRP 126/875 GR,R&G LARGE CAN 126/930GR,R&G Large Can 6/930g,Roast & Ground,21.0,Approved conversion
+138,TDL COFFEE FINE/DARK 1/2 DRP 126/1 EA,R&G LARGE CAN 126/930GR,R&G Large Can 6/930g,Roast & Ground,21.0,Approved conversion
+147,TDL ORG/DR COFFEE DISPLAY 48/300 GR,R&G SMALL BAG 48/300GR,R&G Small Bag 6/300g,Roast & Ground,8.0,Approved conversion
+148,TDL ORIGINAL COFFEE DISPLAY 48/300 GR,R&G SMALL BAG 48/300GR,R&G Small Bag 6/300g,Roast & Ground,8.0,Approved conversion
+175,*TDL ORG/DARK/COL KCUP 1/2 DRP 114/48 CT,SS KCOMP 114/48CT,SS KComp 4/48ct,Single Serve,28.5,Approved conversion
+177,TDL ORG/DR KCUP SS 1/2 DRP 145/30 CT,SS KCOMP 145/30CT,SS KComp 4/30ct,Single Serve,36.25,Approved conversion
+178,TDL ORG/DR/COL KCUP SS 1/2 DRP 145/30 CT,SS KCOMP 145/30CT,SS KComp 4/30ct,Single Serve,36.25,Approved conversion
+179,TDL ORIGINAL KCUP SS 1/2 DRP 145/30 CT,SS KCOMP 145/30CT,SS KComp 4/30ct,Single Serve,36.25,Approved conversion
+181,TDL ORG KCUP DISPLAY 16/30 CT,SS KCOMP 16/30CT,SS KComp 4/30ct,Single Serve,4.0,Approved conversion
+183,TDL GBR/ORG12CT/FVC10CT SS 1/2 DRP 240CT,SS KCOMP 240/1 EA,TDL GBR/ORG12CT/FVC10CT SS 1/2 DRP 240CT,Display MPG allocation pending,40.0,MPG allocation pending
+184,TDL PKS/ORG/DEC SS 1/2 DRP 240/12CT,SS KCOMP 240/1 EA,SS KComp 6/12ct,Single Serve,40.0,Approved conversion
+201,*TDL ORIGINAL KCUP DISPLAY 48/12 CT DISC,SS KCOMP 48/12CT,SS KComp 6/12ct,Single Serve,8.0,Approved conversion
+202,TDL GBR/ORG KCUP DISPLAY 48/12CT,SS KCOMP 48/12CT,SS KComp 6/12ct,Single Serve,8.0,Approved conversion
+203,TDL ORG/DR KCUP DISPLAY 48/12 CT,SS KCOMP 48/12CT,SS KComp 6/12ct,Single Serve,8.0,Approved conversion
+204,TDL ORG/DR/PKS KCUP DISPLAY 48/12CT,SS KCOMP 48/12CT,SS KComp 6/12ct,Single Serve,8.0,Approved conversion
+205,TDL ORIGINAL KCUP DISPLAY 48/12 CT,SS KCOMP 48/12CT,SS KComp 6/12ct,Single Serve,8.0,Approved conversion
+206,TDL PKS/ORG KCUP DISPLAY 48/12CT,SS KCOMP 48/12CT,SS KComp 6/12ct,Single Serve,8.0,Approved conversion
+246,TDL LOADED CN//IM/CR/BPB 1/2DRP 288/540M,LOADED SOUPS 288/540ML,Loaded Soups 12/540ml,Soups and Hot Bowls,24.0,Approved conversion
+267,TDL CN/COB/CR SOUP 1/2 DRP 192/540 ML,SOUPS 192/540ML,Soups 12/540ml,Soups and Hot Bowls,16.0,Approved conversion
+273,TDL COB/CN/CR/PB SOUP 1/2 DRP 288/540 ML,SOUPS 288/540ML,Soups 12/540ml,Soups and Hot Bowls,24.0,Approved conversion
+274,TDL COB/CN/IW SOUP 1/2 DRP 288/540 ML,SOUPS 288/540ML,Soups 12/540ml,Soups and Hot Bowls,24.0,Approved conversion
+280,TDL ICECOF SYRUP CAP/MOCHA DISP 32/470ML,SYRUPS 32/470ML,Syrups 12/470ml,Syrups,2.6666666666666665,Approved conversion

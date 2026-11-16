@@ -65,6 +65,82 @@ button {
   min-width: 0;
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.forecast-view-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forecast-view-link[aria-current="page"] {
+  background: #fff;
+  color: var(--coffee);
+}
+
+.forecast-view-link:focus-visible {
+  outline: 2px solid #ffd466;
+  outline-offset: 2px;
+}
+
+.forecast-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.forecast-heading h2 {
+  margin: 0;
+}
+
+.forecast-command {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.forecast-coverage {
+  padding: 7px 0;
+  margin-bottom: 4px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.forecast-comparison table.dt tr.hdr2 th {
+  min-width: 56px;
+  max-width: 70px;
+  white-space: normal;
+}
+
+.forecast-comparison table.dt td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.forecast-comparison .group-toggle span:last-child {
+  min-width: 0;
+}
+
 .year-selector {
   display: inline-flex;
   flex: 0 0 auto;

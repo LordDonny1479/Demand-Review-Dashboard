@@ -1,0 +1,36 @@
+{
+  "comparison_year": 2027,
+  "created_date": "2026-11-15",
+  "exceedra": {
+    "original_name": "ExcelExport0.xlsx",
+    "file": "Exceedra Total Forecast 2027 - 2026-11-15.xlsx",
+    "sha256": "7bb4affb5f33e809f8218fe6889d3bd251139442baa7517ee95a5cb53aca8c3d",
+    "sheet": "Report",
+    "metric": "Sales Fcst DU",
+    "forecast_columns": "C:N",
+    "scope": "Canada"
+  },
+  "demand_review": {
+    "original_name": "TDL SKU Mix_Case Comp_2027.xlsx",
+    "sha256": "5b962f61a85babebc1bd9fb8a82a35d822d41ac51884a03ffe9a6e879aeb81f7",
+    "sheet": "Forecast",
+    "forecast_columns": "AL:AW",
+    "annual_check_column": "AX",
+    "country_column": "H",
+    "country": "Canada",
+    "snapshot_file": "Demand Review SKU Mix 2027 - 2026-11-15.csv",
+    "snapshot_sha256": "8ccaa09c2c7b827c388a22a415a041af29aef940d714b916ee95da48a4312482",
+    "rows": 357
+  },
+  "decisions": [
+    "All Canada, including Amazon and Costco; existing promo datasets are unchanged.",
+    "Demand Review is already blended. Do not convert or add display components again.",
+    "Retain all supplied negative adjustments.",
+    "Keep Budget TLS innovation SKUs unassigned and include their cases in totals.",
+    "Keep 100 GBR/ORG12CT/FVC10CT displays at 40 cases each in the pending MPG allocation section; include all 4000 cases in totals."
+  ],
+  "promo_payload_hashes": {
+    "promo-dashboard-data.json": "e94249fa45e3c44de7fcac2cf31a4310d00353bdb0b826d42d9c5ec787bef8a2",
+    "promo-dashboard-data-2027.json": "d63768c057d29d758cb47fa993863182820650bf2548c0dcc2e5f7ba8a551a8a"
+  }
+}
