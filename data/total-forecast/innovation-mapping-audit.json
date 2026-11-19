@@ -1,0 +1,126 @@
+{
+  "approved_date": "2026-11-19",
+  "mappings_sha256": "14f862bade0c227455c6b1c960f77df21d230ed4329c06df6f80a95b3a60f27a",
+  "rows": [
+    {
+      "sku": "Budget TLS SKU # 1",
+      "description": "Peppermint Tea Carton 72ct",
+      "source_row": 605,
+      "product_group": "Hot Tea",
+      "mpg": "Tea Bag 6/72ct",
+      "cases": 8145.52883514263
+    },
+    {
+      "sku": "Budget TLS SKU # 2",
+      "description": "Green Tea Carton 72ct",
+      "source_row": 606,
+      "product_group": "Hot Tea",
+      "mpg": "Tea Bag 6/72ct",
+      "cases": 8145.52883514263
+    },
+    {
+      "sku": "Budget TLS SKU # 3",
+      "description": "Instant Espresso 100g",
+      "source_row": 607,
+      "product_group": "Instant",
+      "mpg": "Instant Coffee 12/100g",
+      "cases": 13332.487867607904
+    },
+    {
+      "sku": "Budget TLS SKU # 4",
+      "description": "Original Instant Latte 350g",
+      "source_row": 609,
+      "product_group": "Sweet & Creamy",
+      "mpg": "HB Sweet+creamy 12/350g",
+      "cases": 2032.6229267997935
+    },
+    {
+      "sku": "Budget TLS SKU # 5",
+      "description": "Matcha Instant Latte 350g",
+      "source_row": 610,
+      "product_group": "Hot Tea",
+      "mpg": "Instant Matcha 6/320GR",
+      "cases": 5396.185641953349
+    },
+    {
+      "sku": "Budget TLS SKU # 14",
+      "description": "Espresso Roast 30CT K-Cup",
+      "source_row": 611,
+      "product_group": "Single Serve",
+      "mpg": "SS KComp 4/30ct",
+      "cases": 17939.90855560072
+    },
+    {
+      "sku": "Budget TLS SKU # 15",
+      "description": "40CT Nespresso Original Blend Lungo",
+      "source_row": 612,
+      "product_group": "Nespresso",
+      "mpg": "NComp 4/40ct",
+      "cases": 5881.433560500169
+    },
+    {
+      "sku": "Budget TLS SKU # 16",
+      "description": "Pumpkin Spice 30CT K-Cup",
+      "source_row": 613,
+      "product_group": "Single Serve",
+      "mpg": "SS KComp 4/30ct",
+      "cases": 8928.009319389545
+    },
+    {
+      "sku": "Budget TLS SKU # 17",
+      "description": "Whole Bean Espresso 800g",
+      "source_row": 614,
+      "product_group": "Roast & Ground",
+      "mpg": "R&G Large Bag 6/800g",
+      "cases": 6025.996271850317
+    },
+    {
+      "sku": "Budget TLS SKU # 23",
+      "description": "RTS Soup 540ml Clam Chowder",
+      "source_row": 615,
+      "product_group": "Soups and Hot Bowls",
+      "mpg": "Soups 12/540ml",
+      "cases": 9126.953438498453
+    },
+    {
+      "sku": "Budget TLS SKU # 27",
+      "description": "Ready to Bake Timbits Sour Cream Glazed",
+      "source_row": 618,
+      "product_group": "Timbits",
+      "mpg": "Timbits 8/12ct",
+      "cases": 24799.848936057595
+    },
+    {
+      "sku": "Budget TLS SKU # 28",
+      "description": "Tims Shop Gingerbread Kit",
+      "source_row": 619,
+      "product_group": "Other",
+      "mpg": "Gingerbread Kit",
+      "cases": 16317.13536849733
+    },
+    {
+      "sku": "Budget TLS SKU # 40",
+      "description": "Sugar Free Iced Coffee Syrup 470ml",
+      "source_row": 620,
+      "product_group": "Syrups",
+      "mpg": "Syrups 12/470ml",
+      "cases": 7383.415834977043
+    },
+    {
+      "sku": "Budget TLS SKU # 41",
+      "description": "Iced Matcha Syrup 470ml",
+      "source_row": 621,
+      "product_group": "Syrups",
+      "mpg": "Syrups 12/470ml",
+      "cases": 3532.5705644313703
+    },
+    {
+      "sku": "Budget TLS SKU # 43",
+      "description": "Popeyes Cajun Sparkle Seasoning 100g",
+      "source_row": 622,
+      "product_group": "Popeyes",
+      "mpg": "Seasoning",
+      "cases": 9355.568530478551
+    }
+  ]
+}

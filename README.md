@@ -22,9 +22,13 @@ refresh or alter the promotional YoY/MoM datasets or their retailer exclusions.
   is no separate-display mode for this view, at the user's request.
 - Delta is Demand Review less Exceedra. Monthly columns, quarter/range controls,
   zero filtering, and group/MPG expansion follow the existing table format.
-- Fifteen Budget TLS innovation SKUs (146,343.194487 cases) remain in a separate
-  unassigned section. The 4,000 cases from the GBR/ORG12ct/FVC10ct display remain
-  in a separate pending-allocation section. Both are included in full totals.
+- Fifteen Budget TLS innovation SKUs (146,343.194487 cases) use the approved
+  classifications in `data/total-forecast/innovation-mappings.json` (November 19).
+  Matcha is reported under Hot Tea / Instant Matcha 6/320GR as approved, despite
+  its 350g source description. Existing occurrences of that MPG move to Hot Tea
+  on both sides of this comparison only. All source cases remain unchanged.
+  The 4,000 cases from the GBR/ORG12ct/FVC10ct display remain in a separate
+  pending-allocation section and are included in full totals.
 
 The original Exceedra workbook and the Canada case forecast snapshot are stored
 in `data/total-forecast/raw/`. The full SKU Mix workbook is archived locally in

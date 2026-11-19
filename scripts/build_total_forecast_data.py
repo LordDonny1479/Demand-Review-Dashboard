@@ -23,6 +23,7 @@ RAW = FOLDER / "raw"
 EXCEEDRA = RAW / "Exceedra Total Forecast 2027 - 2026-11-15.xlsx"
 DEMAND_CSV = RAW / "Demand Review SKU Mix 2027 - 2026-11-15.csv"
 MANIFEST = FOLDER / "source-manifest-2026-11-15.json"
+INNOVATION_MAPPINGS = FOLDER / "innovation-mappings.json"
 PUBLIC = ROOT / "public" / "data" / "total-forecast-2027.json"
 MONTH_FIELDS = [f"2027-{month:02d}" for month in range(1, 13)]
 INNOVATION_GROUP = "Innovation - MPG unassigned"
@@ -32,6 +33,22 @@ PENDING_DISPLAY = "TDL GBR/ORG12CT/FVC10CT SS 1/2 DRP 240CT"
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def approved_classifications():
+    approval = json.loads(INNOVATION_MAPPINGS.read_text(encoding="utf-8"))
+    records = approval["mappings"]
+    by_sku = {row["sku"]: row for row in records}
+    if len(by_sku) != len(records) or any(not row.get("product_group") or not row.get("mpg") for row in records):
+        raise ValueError("Approved innovation mappings contain duplicate SKUs or empty targets")
+    return approval, by_sku
+
+
+def classify_mpg(group, mpg, approval):
+    for row in approval["mpg_reclassifications"]:
+        if (group, mpg) == (row["from_product_group"], row["from_mpg"]):
+            return row["product_group"], row["mpg"]
+    return group, mpg
 
 
 def normalized(value):
@@ -146,6 +163,7 @@ def conversion_signature(conversion, record):
 
 def build():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    approval, innovation_by_sku = approved_classifications()
     if digest(EXCEEDRA) != manifest["exceedra"]["sha256"] or digest(DEMAND_CSV) != manifest["demand_review"]["snapshot_sha256"]:
         raise ValueError("A captured source changed without updating its provenance")
     for file, sha in manifest["promo_payload_hashes"].items():
@@ -168,8 +186,10 @@ def build():
     details = []
     conversions = []
     innovation = []
+    mapped_innovation = []
 
     def add(source, source_row, sku, description, source_mpg, group, mpg, values, factor, note):
+        group, mpg = classify_mpg(group, mpg, approval)
         for month, value in enumerate(values):
             details.append({"source": source, "source_row": source_row, "sku": sku, "description": description, "source_mpg": source_mpg, "product_group": group, "mpg": mpg, "month": mapping.MONTHS[month], "month_index": month, "reported_cases": value, "conversion_factor": factor, "cases": value * factor, "conversion_note": note})
 
@@ -221,10 +241,19 @@ def build():
         if not any(values):
             continue
         record = items.get(row["sku"])
+        note = "Already blended regular cases; retained as supplied"
         if row["sku"].startswith("Budget TLS SKU #"):
-            target_group = INNOVATION_GROUP
-            mpg = row["description"]
-            innovation.append({"sku": row["sku"], "description": mpg, "cases": sum(values)})
+            approved = innovation_by_sku.get(row["sku"])
+            if approved:
+                target_group, mpg = approved["product_group"], approved["mpg"]
+                mapped_innovation.append({"sku": row["sku"], "description": row["description"], "source_row": int(row["source_row"]), "product_group": target_group, "mpg": mpg, "cases": sum(values)})
+                note += f"; classification approved {approval['approved_date']}"
+                if approved.get("note"):
+                    note += f"; {approved['note']}"
+            else:
+                target_group = INNOVATION_GROUP
+                mpg = row["description"]
+                innovation.append({"sku": row["sku"], "description": mpg, "cases": sum(values)})
         else:
             if not record:
                 raise ValueError(f"Unmapped Demand Review SKU: {row['sku']}")
@@ -232,7 +261,7 @@ def build():
                 raise ValueError(f"Demand Review contains a nonzero display despite its blended-source definition: {row['sku']}")
             mpg = mapping.pretty_pack_size(record["pack_size"])
             target_group = mapping.product_group_label(mpg, record["planner"], record["segment"])
-        add("Demand Review", int(row["source_row"]), row["sku"], row["description"], "", target_group, mpg, values, 1.0, "Already blended regular cases; retained as supplied")
+        add("Demand Review", int(row["source_row"]), row["sku"], row["description"], "", target_group, mpg, values, 1.0, note)
 
     mode_rows = [{"banner": "Canada", "period_key": "base" if r["source"] == "Exceedra" else "comparison", "month_index": r["month_index"], "product_group": r["product_group"], "mpg": r["mpg"], "cases": r["cases"]} for r in details]
     table = mapping.build_product_table(mode_rows)
@@ -249,12 +278,14 @@ def build():
         "stats": {"fy25": base, "fy26": current, "delta": current - base, "delta_pct": round((current - base) / abs(base) * 100, 1) if base else None, "banners": sum(r.get("is_mpg", False) and r.get("parent_key") not in {mapping.hierarchy_key("group", INNOVATION_GROUP), mapping.hierarchy_key("group", PENDING_GROUP)} for r in table)},
         "META": {"dashboard_year": 2027, "created_date": "2026-11-15", "scope": "All Canada including Amazon and Costco", "exceedra_as_of": "Nov 15, 2026", "demand_review_as_of": "2027 SKU Mix", "exceedra_source": "ExcelExport0.xlsx - Report", "demand_review_source": "TDL SKU Mix_Case Comp_2027.xlsx", "unassigned_innovation_count": len(innovation), "unassigned_innovation_cases": sum(r["cases"] for r in innovation), "pending_display_cases": pending_cases, "pending_display_count": pending_units, "exceedra_mpg_rows": len(groups), "exceedra_sku_rows": sum(len(g["children"]) for g in groups), "demand_review_canada_rows": len(demand), "negative_forecast_cells_retained": sum(r["cases"] < 0 for r in details if r["source"] == "Demand Review"), "methodology": "Monthly Sales Fcst DU at SKU level, excluding parent subtotals; Exceedra displays converted with approved recipes. Canada Forecast AL:AW retained as supplied. Delta = Demand Review - Exceedra. No positive-only promo filter or execution-date proration applies to monthly total forecasts."},
     }
+    payload["META"].update({"mapped_innovation_count": len(mapped_innovation), "mapped_innovation_cases": sum(r["cases"] for r in mapped_innovation), "innovation_mappings_approved_date": approval["approved_date"], "innovation_mappings_sha256": digest(INNOVATION_MAPPINGS)})
     FOLDER.mkdir(parents=True, exist_ok=True)
     mapping.write_csv(FOLDER / "total-forecast-detail.csv", list(details[0]), details)
     mapping.write_csv(FOLDER / "display-conversion-audit.csv", list(conversions[0]), conversions)
     controls = [{"source_row": g["source_row"], "mpg": g["description"], **dict(zip(MONTH_FIELDS, g["values"]))} for g in groups]
     mapping.write_csv(FOLDER / "exceedra-parent-controls.csv", list(controls[0]), controls)
     (FOLDER / "innovation-unassigned.json").write_text(json.dumps(innovation, indent=2), encoding="utf-8")
+    (FOLDER / "innovation-mapping-audit.json").write_text(json.dumps({"approved_date": approval["approved_date"], "mappings_sha256": digest(INNOVATION_MAPPINGS), "rows": mapped_innovation}, indent=2), encoding="utf-8")
     PUBLIC.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     return payload
 

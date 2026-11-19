@@ -34,6 +34,9 @@ def main():
 
     manifest = json.loads(source.MANIFEST.read_text())
     payload = json.loads(source.PUBLIC.read_text())
+    approval = json.loads(source.INNOVATION_MAPPINGS.read_text())
+    approved_innovation = {r["sku"]: r for r in approval["mappings"]}
+    check(payload["META"]["innovation_mappings_sha256"] == source.digest(source.INNOVATION_MAPPINGS), "Approved classification provenance")
     check(source.digest(args.sku_mix) == manifest["demand_review"]["sha256"], "Original SKU Mix hash")
     check(source.digest(source.EXCEEDRA) == manifest["exceedra"]["sha256"], "Original Exceedra hash")
     check(source.digest(source.DEMAND_CSV) == manifest["demand_review"]["snapshot_sha256"], "Captured Canada source hash")
@@ -78,6 +81,7 @@ def main():
     represented = defaultdict(set)
     vectors = defaultdict(lambda: {"Exceedra": [0.0] * 12, "Demand Review": [0.0] * 12})
     recipe_keys = Counter()
+    mapped_innovation = set()
     for row in details:
         origin, row_number, month = row["source"], int(row["source_row"]), int(row["month_index"])
         expected = raw_exceedra[row_number][month] if origin == "Exceedra" else float(original_demand[row_number][37 + month] or 0)
@@ -86,6 +90,11 @@ def main():
         close(float(row["cases"]), expected * factor, f"Case conversion {origin}/{row_number}/{month}")
         if origin == "Demand Review":
             check(factor == 1, f"Demand Review not blended twice {row_number}")
+            if row["sku"] in approved_innovation:
+                approved = approved_innovation[row["sku"]]
+                check((row["product_group"], row["mpg"]) == (approved["product_group"], approved["mpg"]), f"Approved innovation classification {row['sku']}/{month}")
+                mapped_innovation.add(row["sku"])
+        check(not (row["mpg"].lower() in {"instant matcha 6/320g", "instant matcha 6/320gr"} and (row["product_group"], row["mpg"]) != ("Hot Tea", "Instant Matcha 6/320GR")), f"Matcha has one approved classification {origin}/{row_number}/{month}")
         represented[origin].add(row_number)
         recipe_keys[(origin, row_number, row["mpg"], row["conversion_note"], month)] += 1
         for key in ((None, None), (row["product_group"], None), (row["product_group"], row["mpg"])):
@@ -118,7 +127,13 @@ def main():
     close(sum(totals["Demand Review"]), sum(float(row[49] or 0) for row in original_demand.values()), "Demand full-year total equals original Canada AX sum")
     check(payload["stats"]["delta"] == payload["stats"]["fy26"] - payload["stats"]["fy25"], "Summary delta direction")
     close(sum(vectors[(source.PENDING_GROUP, None)]["Exceedra"]), 4000, "Approved pending display cases retained")
-    check(len([r for r in snapshot if r["sku"].startswith("Budget TLS SKU #") and any(float(r[f]) for f in source.MONTH_FIELDS)]) == 15, "Fifteen unassigned innovation SKUs retained")
+    active_innovation = [r for r in snapshot if r["sku"].startswith("Budget TLS SKU #") and any(float(r[f]) for f in source.MONTH_FIELDS)]
+    check(len(active_innovation) == 15, "Fifteen innovation SKUs retained")
+    check(mapped_innovation == set(approved_innovation), "Every approved innovation SKU included")
+    check(payload["META"]["mapped_innovation_count"] == 15, "All fifteen innovation SKUs mapped")
+    close(payload["META"]["mapped_innovation_cases"], sum(float(r["annual_total"]) for r in active_innovation), "Every innovation case retained")
+    check(payload["META"]["unassigned_innovation_count"] == 0 and payload["META"]["unassigned_innovation_cases"] == 0, "No approved innovation left unassigned")
+    check(not any(r["label"] == source.INNOVATION_GROUP for r in payload["rows"]), "Empty unassigned group removed")
     check(sum(float(r["cases"]) < 0 for r in details if r["source"] == "Demand Review") == 15, "All fifteen negative source adjustments retained")
 
     expected_recipes = {
@@ -132,6 +147,7 @@ def main():
         actual = {r["mpg"]: float(r["conversion_factor"]) for r in details if r["source"] == "Exceedra" and sku in r["sku"].split(" / ")}
         check(actual == recipe, f"Approved mixed-display formula {sku}")
     report = {"result": "FAIL" if errors else "PASS", "checks": dict(counts), "sources": {"Exceedra": manifest["exceedra"]["sha256"], "Demand Review": manifest["demand_review"]["sha256"]}, "exceedra_parent_rows": len(parents), "exceedra_sku_rows": len(raw_exceedra), "demand_canada_rows": len(original_demand), "detail_rows": len(details), "exact_totals": {key: sum(value) for key, value in totals.items()}, "displayed_stats": payload["stats"], "pending_display_cases": 4000, "unassigned_innovation_cases": payload["META"]["unassigned_innovation_cases"], "negative_cells_retained": 15, "existing_promo_datasets_unchanged": True, "errors": errors}
+    report["innovation_mapping_approval"] = {"date": approval["approved_date"], "sha256": source.digest(source.INNOVATION_MAPPINGS), "mapped_skus": len(mapped_innovation), "cases": payload["META"]["mapped_innovation_cases"]}
     (source.FOLDER / "reconciliation-audit.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     if errors:

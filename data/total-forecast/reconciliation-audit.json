@@ -1,8 +1,8 @@
 {
   "result": "PASS",
   "checks": {
-    "checks": 18619,
-    "table_rows": 97
+    "checks": 22671,
+    "table_rows": 86
   },
   "sources": {
     "Exceedra": "7bb4affb5f33e809f8218fe6889d3bd251139442baa7517ee95a5cb53aca8c3d",
@@ -21,11 +21,17 @@
     "fy26": 7500411,
     "delta": -191998,
     "delta_pct": -2.5,
-    "banners": 62
+    "banners": 65
   },
   "pending_display_cases": 4000,
-  "unassigned_innovation_cases": 146343.1944869274,
+  "unassigned_innovation_cases": 0,
   "negative_cells_retained": 15,
   "existing_promo_datasets_unchanged": true,
-  "errors": []
+  "errors": [],
+  "innovation_mapping_approval": {
+    "date": "2026-11-19",
+    "sha256": "14f862bade0c227455c6b1c960f77df21d230ed4329c06df6f80a95b3a60f27a",
+    "mapped_skus": 15,
+    "cases": 146343.1944869274
+  }
 }

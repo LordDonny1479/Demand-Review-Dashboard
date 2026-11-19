@@ -1,0 +1,24 @@
+{
+  "approved_date": "2026-11-19",
+  "scope": "2027 Total Forecast comparison only; classification changes do not change cases or display conversions",
+  "mappings": [
+    {"sku": "Budget TLS SKU # 1", "product_group": "Hot Tea", "mpg": "Tea Bag 6/72ct"},
+    {"sku": "Budget TLS SKU # 2", "product_group": "Hot Tea", "mpg": "Tea Bag 6/72ct"},
+    {"sku": "Budget TLS SKU # 3", "product_group": "Instant", "mpg": "Instant Coffee 12/100g"},
+    {"sku": "Budget TLS SKU # 4", "product_group": "Sweet & Creamy", "mpg": "HB Sweet+creamy 12/350g"},
+    {"sku": "Budget TLS SKU # 5", "product_group": "Hot Tea", "mpg": "Instant Matcha 6/320GR", "note": "Approved reporting MPG despite the source description saying Matcha Instant Latte 350g; retain source cases without a size conversion"},
+    {"sku": "Budget TLS SKU # 14", "product_group": "Single Serve", "mpg": "SS KComp 4/30ct"},
+    {"sku": "Budget TLS SKU # 15", "product_group": "Nespresso", "mpg": "NComp 4/40ct"},
+    {"sku": "Budget TLS SKU # 16", "product_group": "Single Serve", "mpg": "SS KComp 4/30ct"},
+    {"sku": "Budget TLS SKU # 17", "product_group": "Roast & Ground", "mpg": "R&G Large Bag 6/800g"},
+    {"sku": "Budget TLS SKU # 23", "product_group": "Soups and Hot Bowls", "mpg": "Soups 12/540ml"},
+    {"sku": "Budget TLS SKU # 27", "product_group": "Timbits", "mpg": "Timbits 8/12ct"},
+    {"sku": "Budget TLS SKU # 28", "product_group": "Other", "mpg": "Gingerbread Kit"},
+    {"sku": "Budget TLS SKU # 40", "product_group": "Syrups", "mpg": "Syrups 12/470ml"},
+    {"sku": "Budget TLS SKU # 41", "product_group": "Syrups", "mpg": "Syrups 12/470ml"},
+    {"sku": "Budget TLS SKU # 43", "product_group": "Popeyes", "mpg": "Seasoning"}
+  ],
+  "mpg_reclassifications": [
+    {"from_product_group": "Instant", "from_mpg": "Instant Matcha 6/320g", "product_group": "Hot Tea", "mpg": "Instant Matcha 6/320GR"}
+  ]
+}
