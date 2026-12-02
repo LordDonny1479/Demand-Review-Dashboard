@@ -14,11 +14,13 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
-YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx"
-OCTOBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx"
+YOY_2025_XLSX = RAW_DIR / "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx"
 NOVEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx"
-PREVIOUS_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-09 (ExcelExport0).xlsx"
 NOVEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-11-13 (ExcelExport0).xlsx"
+DECEMBER_2026_XLSX = RAW_DIR / "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx"
+DECEMBER_2027_XLSX = RAW_DIR / "DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx"
+REFRESH_DATE = "2026-12-02"
+PROMO_FUNDS = ("TDL PROMOTIONAL FUND",)
 PRODUCT_XLSX = RAW_DIR / "Product List 20260629 (2).xlsx"
 MARKET_XLSX = RAW_DIR / "Market List.xlsx"
 
@@ -47,8 +49,8 @@ COMPARISON_CONFIGS = {
     "yoy": {
         "label": "YoY",
         "sheets": [
-            {"workbook": YOY_2025_XLSX, "name": "Rebates", "period_key": "base", "label": "2025", "short_label": "'25", "actual_year": 2025},
-            {"workbook": NOVEMBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "2026", "short_label": "'26", "actual_year": 2026},
+            {"workbook": YOY_2025_XLSX, "name": "Rebates", "period_key": "base", "label": "2025", "short_label": "'25", "actual_year": 2025, "report_date": REFRESH_DATE, "allowed_funds": PROMO_FUNDS},
+            {"workbook": DECEMBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "2026", "short_label": "'26", "actual_year": 2026, "report_date": REFRESH_DATE, "allowed_funds": PROMO_FUNDS},
         ],
         "period_labels": {
             "base": "2025",
@@ -66,20 +68,20 @@ COMPARISON_CONFIGS = {
     "mom": {
         "label": "MoM",
         "sheets": [
-            {"workbook": OCTOBER_2026_XLSX, "name": "Rebates", "period_key": "base", "label": "October", "short_label": "October", "actual_year": 2026},
-            {"workbook": NOVEMBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "November", "short_label": "November", "actual_year": 2026},
+            {"workbook": NOVEMBER_2026_XLSX, "name": "Rebates", "period_key": "base", "label": "November", "short_label": "November", "actual_year": 2026},
+            {"workbook": DECEMBER_2026_XLSX, "name": "Rebates", "period_key": "comparison", "label": "December", "short_label": "December", "actual_year": 2026, "report_date": REFRESH_DATE, "allowed_funds": PROMO_FUNDS},
         ],
         "period_labels": {
-            "base": "October",
-            "comparison": "November",
-            "base_short": "October",
-            "comparison_short": "November",
-            "base_stat": "October Cases",
-            "comparison_stat": "November Cases",
+            "base": "November",
+            "comparison": "December",
+            "base_short": "November",
+            "comparison_short": "December",
+            "base_stat": "November Cases",
+            "comparison_stat": "December Cases",
             "delta": "Change",
             "delta_stat": "MoM Change Cases",
             "pct_stat": "MoM %",
-            "legend": "Grey = October pull | Bold = November pull | Full Year change includes %",
+            "legend": "Grey = November pull | Bold = December pull | Full Year change includes %",
         },
     },
 }
@@ -90,8 +92,8 @@ COMPARISON_CONFIGS_BY_YEAR = {
         "yoy": {
             "label": "YoY",
             "sheets": [
-                {"workbook": NOVEMBER_2026_XLSX, "name": "Rebates", "period_key": "base", "label": "2026", "short_label": "'26", "actual_year": 2026},
-                {"workbook": NOVEMBER_2027_XLSX, "name": "Rebates", "period_key": "comparison", "label": "2027", "short_label": "'27", "actual_year": 2027},
+                {"workbook": DECEMBER_2026_XLSX, "name": "Rebates", "period_key": "base", "label": "2026", "short_label": "'26", "actual_year": 2026, "report_date": REFRESH_DATE, "allowed_funds": PROMO_FUNDS},
+                {"workbook": DECEMBER_2027_XLSX, "name": "Rebates", "period_key": "comparison", "label": "2027", "short_label": "'27", "actual_year": 2027, "report_date": REFRESH_DATE, "allowed_funds": PROMO_FUNDS},
             ],
             "period_labels": {
                 "base": "2026", "comparison": "2027", "base_short": "'26", "comparison_short": "'27",
@@ -103,14 +105,14 @@ COMPARISON_CONFIGS_BY_YEAR = {
         "mom": {
             "label": "MoM",
             "sheets": [
-                {"workbook": PREVIOUS_2027_XLSX, "name": "Rebates", "period_key": "base", "label": "Nov 9", "short_label": "Nov 9", "actual_year": 2027},
-                {"workbook": NOVEMBER_2027_XLSX, "name": "Rebates", "period_key": "comparison", "label": "Nov 13", "short_label": "Nov 13", "actual_year": 2027},
+                {"workbook": NOVEMBER_2027_XLSX, "name": "Rebates", "period_key": "base", "label": "November", "short_label": "November", "actual_year": 2027},
+                {"workbook": DECEMBER_2027_XLSX, "name": "Rebates", "period_key": "comparison", "label": "December", "short_label": "December", "actual_year": 2027, "report_date": REFRESH_DATE, "allowed_funds": PROMO_FUNDS},
             ],
             "period_labels": {
-                "base": "Nov 9", "comparison": "Nov 13", "base_short": "Nov 9", "comparison_short": "Nov 13",
-                "base_stat": "Nov 9 Pull Cases", "comparison_stat": "Nov 13 Pull Cases",
+                "base": "November", "comparison": "December", "base_short": "November", "comparison_short": "December",
+                "base_stat": "November Cases", "comparison_stat": "December Cases",
                 "delta": "Change", "delta_stat": "MoM Change Cases", "pct_stat": "MoM %",
-                "legend": "Grey = Nov 9 pull | Bold = Nov 13 pull | Full Year change includes %",
+                "legend": "Grey = November pull | Bold = December pull | Full Year change includes %",
             },
         },
     },
@@ -763,11 +765,19 @@ def raw_demand_rows(item_by_id, pack_groups, sheet_configs: list[dict]):
         sheet_name = sheet_config["name"]
         sheet = workbook[sheet_name]
         year = sheet_config["actual_year"]
+        if sheet_config.get("report_date"):
+            criteria = workbook["Criteria"]
+            if clean(criteria["A14"].value) != str(year) or as_date(criteria["A3"].value) != date.fromisoformat(sheet_config["report_date"]):
+                workbook.close()
+                raise ValueError(f"{workbook_path.name}: report year/date does not match configured source")
         headers = next(sheet.iter_rows(min_row=6, max_row=6, values_only=True))
         columns = {name: index for index, name in enumerate(headers) if name}
         required = ("Market", "Execution Start", "Execution End", "Description", "Promo ID", "Approval Status", "Promo Status", "Product ID", "Product", "Promotion Type", "Fcst Base Cases", "Fcst Inc Cases", "Fcst Total Cases")
         missing = set(required) - columns.keys()
+        if sheet_config.get("allowed_funds") and "Fund Name" not in columns:
+            missing.add("Fund Name")
         if missing:
+            workbook.close()
             raise ValueError(f"{workbook_path.name}: missing required columns {sorted(missing)}")
         for row_number, row in enumerate(sheet.iter_rows(min_row=7, values_only=True), start=7):
             if not any(value is not None for value in row):
@@ -799,6 +809,8 @@ def raw_demand_rows(item_by_id, pack_groups, sheet_configs: list[dict]):
                     "year": year,
                     "period_key": sheet_config["period_key"],
                     "period_label": sheet_config["label"],
+                    "fund_name": clean(cell("Fund Name")),
+                    "allowed_funds": sheet_config.get("allowed_funds"),
                     "market": clean(cell("Market")),
                     "contract_start": as_date(cell("Contract Start")),
                     "execution_start": as_date(cell("Execution Start")),
@@ -837,6 +849,8 @@ def build_base_pack_lookup(products, demand_rows):
 
     for row in demand_rows:
         if clean(row.get("promo_id")).upper() in EXCLUDED_PROMO_IDS:
+            continue
+        if row.get("allowed_funds") and row["fund_name"] not in row["allowed_funds"]:
             continue
         rec = row["product_record"]
         if not rec or not rec.get("pack") or row["is_display_product"]:
@@ -1648,6 +1662,8 @@ def transform_comparison(comparison_key: str, config: dict, demand_rows: list[di
 
         if row["promo_id"].upper() in EXCLUDED_PROMO_IDS:
             reason = "Promo explicitly excluded by user"
+        elif row.get("allowed_funds") and row["fund_name"] not in row["allowed_funds"]:
+            reason = "Fund outside dashboard methodology"
         elif row["promo_status"] not in STATUS_BY_YEAR[year]:
             reason = "Promo status outside dashboard methodology"
         elif row["forecast_incremental_cases"] <= 0:
@@ -1897,6 +1913,7 @@ def comparison_summary(config: dict, transformed: dict, dashboard_modes: dict):
                 "label": sheet["label"],
                 "actual_year": sheet["actual_year"],
                 "status_filter": sorted(STATUS_BY_YEAR[sheet["actual_year"]]),
+                "fund_filter": list(sheet.get("allowed_funds") or PROMO_FUNDS),
             }
             for sheet in config["sheets"]
         ],
@@ -2027,8 +2044,8 @@ def build_outputs(dashboard_year=2026):
     mom_sources = comparison_configs.get("mom", {}).get("sheets", [])
     summary = {
         "dashboard_year": dashboard_year,
-        "refresh_month": "November",
-        "refresh_date": "2026-11-13",
+        "refresh_month": "December",
+        "refresh_date": REFRESH_DATE,
         "generated_from": {
             "demand_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
             "yoy_workbook": " + ".join(sheet["workbook"].name for sheet in yoy_sources),
@@ -2041,6 +2058,7 @@ def build_outputs(dashboard_year=2026):
         "methodology": {
             "volume_source": "Product-level Fcst Inc Cases",
             "row_filter": "Fcst Inc Cases > 0",
+            "fund_filter": list(PROMO_FUNDS),
             "date_method": "Execution Start through Execution End, prorated by inclusive execution days per calendar month",
             "inventory_method": "Inventory build is positive and prorated from TLS Ship Start through Execution Start, inclusive; inventory burn is the same volume negative and prorated from Execution Start through Execution End, inclusive; if TLS Ship Start is after Execution Start, the full build is assigned to the TLS Ship Start month",
             "year_status_filter": {
@@ -2158,6 +2176,7 @@ def excluded_row(row: dict, banner: str | None, reason: str, comparison_key: str
         "product": row["product"],
         "promo_id": row["promo_id"],
         "promo_status": row["promo_status"],
+        "fund_name": row.get("fund_name", ""),
         "forecast_incremental_cases": row["forecast_incremental_cases"],
         "execution_start": "" if not row["execution_start"] else row["execution_start"].isoformat(),
         "execution_end": "" if not row["execution_end"] else row["execution_end"].isoformat(),
@@ -2253,6 +2272,7 @@ def excluded_fieldnames():
         "product",
         "promo_id",
         "promo_status",
+        "fund_name",
         "forecast_incremental_cases",
         "execution_start",
         "execution_end",

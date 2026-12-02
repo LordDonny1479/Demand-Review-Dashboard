@@ -221,7 +221,17 @@ def main():
         header = next(sheet.iter_rows(min_row=6, max_row=6, values_only=True))
         check(all(name in header for name in ("Execution Start", "Execution End", "TLS Ship Start", "Promo ID", "Product ID", "Fcst Inc Cases")), f"{path.name} required headers")
         raw_by_source[path.name] = {index: dict(zip(header, row)) for index, row in enumerate(sheet.iter_rows(min_row=7, values_only=True), 7) if any(v is not None for v in row)}
-        source_metadata.append({"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "nonempty_rows": len(raw_by_source[path.name])})
+        matching_configs = [s for cfg in configs.values() for s in cfg["sheets"] if s["workbook"] == path]
+        criteria = workbook["Criteria"]
+        report_year = mapping.clean(criteria["A14"].value)
+        report_date = mapping.as_date(criteria["A3"].value).isoformat()
+        for s in matching_configs:
+            check(report_year == str(s["actual_year"]), f"{path.name} Criteria calendar year")
+            if s.get("report_date"):
+                check(report_date == s["report_date"], f"{path.name} Criteria pull date")
+            if s.get("allowed_funds"):
+                check("Fund Name" in header, f"{path.name} required fund scope column")
+        source_metadata.append({"file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "nonempty_rows": len(raw_by_source[path.name]), "report_year": report_year, "report_date": report_date, "fund_rows": dict(Counter(mapping.clean(r.get("Fund Name")) for r in raw_by_source[path.name].values()))})
         workbook.close()
     # Reuse the approved mapping rules only; arithmetic and aggregation below are independent.
     mapping_rows = []
@@ -240,6 +250,7 @@ def main():
         excluded_lookup = {(row["source_workbook"], int(row["source_row"])): row for row in excluded}
         expected_included = set()
         source_set = {sheet["workbook"].name for sheet in cfg["sheets"]}
+        funds_by_source = {s["workbook"].name: s.get("allowed_funds") for s in cfg["sheets"]}
         all_keys = {(source, index) for source in source_set for index in raw_by_source[source]}
         for source, index in all_keys:
             raw = raw_by_source[source][index]
@@ -250,6 +261,9 @@ def main():
             valid = mapping.clean(raw["Promo Status"]) in allowed_statuses and quantity > 0 and banner and banner != "Canada"
             product = rec["product_record"]
             valid = valid and product and (product.get("pack") or product.get("is_unspecified_pack")) and raw["Execution Start"] and raw["Execution End"]
+            if funds_by_source[source] and mapping.clean(raw.get("Fund Name")) not in funds_by_source[source]:
+                valid = False
+                check(excluded_lookup.get((source, index), {}).get("reason") == "Fund outside dashboard methodology", f"{comparison} excluded non-promo fund {source}/{index}")
             if mapping.clean(raw["Promo ID"]).upper() in mapping.EXCLUDED_PROMO_IDS:
                 valid = False
                 check(excluded_lookup.get((source, index), {}).get("reason") == "Promo explicitly excluded by user", f"{comparison} explicit promo exclusion {source}/{index}")

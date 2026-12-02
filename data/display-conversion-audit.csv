@@ -1,6 +1,7 @@
 comparison_key,product_id,product,blended_product_group,blended_mpg,separate_product_group,separate_mpg,cases_per_display,converted,conversion_note
 mom,TDSHSP-576/284,SOUPS 576/284ML,Condensed Soup,Soups 24/284ml,Condensed Soup Displays,Soups 576/284ml,24.0,yes,Display pack 576/284ML converted to regular case pack 24/284ML
 mom,6320917215,TDL GRANOLA BAR BC/DC/SC DISP 56/5 EA,Granola,Granola Bar 12/5/30g,Granola Displays,Granola Bar 56/5ea,4.666667,yes,Display pack 56/5EA converted to regular case pack 12/5EA
+mom,TDGB-56/5,GRANOLA BAR 56/5EA,Granola,Granola Bar 12/5/30g,Granola Displays,Granola Bar 56/5ea,4.666667,yes,Display pack 56/5EA converted to regular case pack 12/5EA
 mom,6320920672,TDL ORG/CANDY HOT CHOC DISPLAY 36/500 GR,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 36/500g,1.5,yes,Mixed DRP split: 18 candy cane hot chocolate units / regular case pack 12 = 1.5 cases
 mom,6320924585,TDL ORG/CANDY HOT CHOC 1/2 DRP 240/500 G,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 240/500g,10.0,yes,Mixed DRP split: 120 candy cane hot chocolate units / regular case pack 12 = 10 cases
 mom,6320912137,TDL ORIGINAL HOT CHOC DISPLAY 36/500 GR,Hot Chocolate,HB Hot Chocolate 12/500g,Hot Chocolate Displays,HB Hot Chocolate 36/500g,3.0,yes,Display pack 36/500G converted to regular case pack 12/500G

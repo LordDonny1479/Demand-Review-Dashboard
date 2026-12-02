@@ -1,0 +1,347 @@
+{
+  "sources": [
+    {
+      "file": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx",
+      "sha256": "d7c6b9fb6ee3749f93a24fe02d2049aae6c31c81beeb79e3db022df6c0fd65e4",
+      "nonempty_rows": 4662,
+      "report_year": "2025",
+      "report_date": "2026-12-02",
+      "fund_rows": {
+        "TDL PROMOTIONAL FUND": 4662
+      }
+    },
+    {
+      "file": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+      "sha256": "6db95d3d833e6be731bbe012f44af696c478797168ce5662f93af7a4b67ba2fc",
+      "nonempty_rows": 3926,
+      "report_year": "2026",
+      "report_date": "2026-11-13",
+      "fund_rows": {
+        "TDL PROMOTIONAL FUND": 3926
+      }
+    },
+    {
+      "file": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+      "sha256": "0c4194f31c86cc9f2e797d9c6591c62712a8446157f452c1666798e9233c2fe4",
+      "nonempty_rows": 3930,
+      "report_year": "2026",
+      "report_date": "2026-12-02",
+      "fund_rows": {
+        "TDL PROMOTIONAL FUND": 3930
+      }
+    }
+  ],
+  "comparisons": {
+    "yoy": {
+      "raw_rows": 8592,
+      "included_source_rows": 6197,
+      "excluded_source_rows": 2395,
+      "excluded_reasons": {
+        "Fcst Inc Cases is not positive": 2383,
+        "Product cannot be mapped to an MPG pack size": 8,
+        "Promo explicitly excluded by user": 4
+      },
+      "blended_totals": {
+        "fy25": 1491295,
+        "fy26": 1382513,
+        "base_total": 1491295,
+        "comparison_total": 1382513,
+        "delta": -108782,
+        "delta_pct": -7.3,
+        "banners": 31
+      },
+      "separate_totals": {
+        "fy25": 1171262,
+        "fy26": 1089939,
+        "base_total": 1171262,
+        "comparison_total": 1089939,
+        "delta": -81323,
+        "delta_pct": -6.9,
+        "banners": 31
+      }
+    },
+    "mom": {
+      "raw_rows": 7856,
+      "included_source_rows": 5785,
+      "excluded_source_rows": 2071,
+      "excluded_reasons": {
+        "Fcst Inc Cases is not positive": 2059,
+        "Promo status outside dashboard methodology": 2,
+        "Promo explicitly excluded by user": 4,
+        "Product cannot be mapped to an MPG pack size": 6
+      },
+      "blended_totals": {
+        "fy25": 1394655,
+        "fy26": 1382513,
+        "base_total": 1394655,
+        "comparison_total": 1382513,
+        "delta": -12142,
+        "delta_pct": -0.9,
+        "banners": 29
+      },
+      "separate_totals": {
+        "fy25": 1104575,
+        "fy26": 1089939,
+        "base_total": 1104575,
+        "comparison_total": 1089939,
+        "delta": -14636,
+        "delta_pct": -1.3,
+        "banners": 29
+      }
+    }
+  },
+  "spot_checks": [
+    {
+      "comparison": "yoy",
+      "retailer": "Walmart",
+      "base_cases": 310693,
+      "current_cases": 318580,
+      "change": 7887,
+      "current_months": [
+        426,
+        12388,
+        51032,
+        5249,
+        18671,
+        47710,
+        6329,
+        13154,
+        22994,
+        45195,
+        37574,
+        57859
+      ]
+    },
+    {
+      "comparison": "yoy",
+      "retailer": "Canadian Tire",
+      "base_cases": 22500,
+      "current_cases": 48349,
+      "change": 25849,
+      "current_months": [
+        0,
+        672,
+        1481,
+        2514,
+        1117,
+        803,
+        1545,
+        1293,
+        824,
+        2436,
+        19566,
+        16097
+      ]
+    },
+    {
+      "comparison": "yoy",
+      "retailer": "Amazon",
+      "base_cases": 54677,
+      "current_cases": 123072,
+      "change": 68395,
+      "current_months": [
+        10679,
+        8873,
+        2003,
+        1316,
+        1069,
+        0,
+        26177,
+        20014,
+        15857,
+        5333,
+        11208,
+        20543
+      ]
+    },
+    {
+      "comparison": "yoy",
+      "retailer": "Costco",
+      "base_cases": 750040,
+      "current_cases": 1258227,
+      "change": 508187,
+      "current_months": [
+        47,
+        115375,
+        8925,
+        0,
+        163027,
+        162735,
+        301749,
+        14956,
+        190658,
+        0,
+        432,
+        300324
+      ]
+    },
+    {
+      "comparison": "mom",
+      "retailer": "Walmart",
+      "base_cases": 324480,
+      "current_cases": 318580,
+      "change": -5900,
+      "current_months": [
+        426,
+        12388,
+        51032,
+        5249,
+        18671,
+        47710,
+        6329,
+        13154,
+        22994,
+        45195,
+        37574,
+        57859
+      ]
+    },
+    {
+      "comparison": "mom",
+      "retailer": "Canadian Tire",
+      "base_cases": 50051,
+      "current_cases": 48349,
+      "change": -1702,
+      "current_months": [
+        0,
+        672,
+        1481,
+        2514,
+        1117,
+        803,
+        1545,
+        1293,
+        824,
+        2436,
+        19566,
+        16097
+      ]
+    },
+    {
+      "comparison": "mom",
+      "retailer": "Amazon",
+      "base_cases": 121412,
+      "current_cases": 123072,
+      "change": 1660,
+      "current_months": [
+        10679,
+        8873,
+        2003,
+        1316,
+        1069,
+        0,
+        26177,
+        20014,
+        15857,
+        5333,
+        11208,
+        20543
+      ]
+    },
+    {
+      "comparison": "mom",
+      "retailer": "Costco",
+      "base_cases": 1258227,
+      "current_cases": 1258227,
+      "change": 0,
+      "current_months": [
+        47,
+        115375,
+        8925,
+        0,
+        163027,
+        162735,
+        301749,
+        14956,
+        190658,
+        0,
+        432,
+        300324
+      ]
+    }
+  ],
+  "promo_exclusions": [
+    {
+      "comparison": "yoy",
+      "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+      "source_row": 2875,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDSSKC-4/30",
+      "source_cases": 200.0
+    },
+    {
+      "comparison": "yoy",
+      "source_workbook": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx",
+      "source_row": 3055,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDRGLC-6/930",
+      "source_cases": 156.0
+    },
+    {
+      "comparison": "yoy",
+      "source_workbook": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx",
+      "source_row": 3054,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDSSKC-4/30",
+      "source_cases": 200.0
+    },
+    {
+      "comparison": "yoy",
+      "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+      "source_row": 2876,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDRGLC-6/930",
+      "source_cases": 156.0
+    },
+    {
+      "comparison": "mom",
+      "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+      "source_row": 2875,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDSSKC-4/30",
+      "source_cases": 200.0
+    },
+    {
+      "comparison": "mom",
+      "source_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+      "source_row": 2909,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDSSKC-4/30",
+      "source_cases": 200.0
+    },
+    {
+      "comparison": "mom",
+      "source_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+      "source_row": 2910,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDRGLC-6/930",
+      "source_cases": 156.0
+    },
+    {
+      "comparison": "mom",
+      "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+      "source_row": 2876,
+      "promo_id": "000JLNZBT",
+      "product_id": "TDRGLC-6/930",
+      "source_cases": 156.0
+    }
+  ],
+  "unmapped_retailer_exceptions": [],
+  "baseline_vectors_checked": 23034,
+  "baseline_target_comparison": "mom",
+  "baseline_source_comparison": "yoy",
+  "baseline_source_period": "comparison",
+  "existing_display_components_unchanged": 74,
+  "source_manifest": "refresh-source-manifest-2026-12-02.json",
+  "dashboard_year": 2026,
+  "checks": {
+    "checks": 2209402,
+    "sales_detail_rows": 37239,
+    "inventory_detail_rows": 68509,
+    "table_rows": 11499,
+    "promo_rows": 32762
+  },
+  "rounding_boundaries": {},
+  "errors": [],
+  "result": "PASS"
+}

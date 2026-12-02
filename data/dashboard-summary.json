@@ -1,21 +1,24 @@
 {
   "dashboard_year": 2026,
-  "refresh_month": "November",
-  "refresh_date": "2026-11-13",
+  "refresh_month": "December",
+  "refresh_date": "2026-12-02",
   "generated_from": {
-    "demand_workbook": "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx + DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
-    "yoy_workbook": "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx + DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
-    "yoy_2025_workbook": "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx",
-    "yoy_2026_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
-    "mom_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx (October) + DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx (November)",
-    "mom_october_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx",
+    "demand_workbook": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx + DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+    "yoy_workbook": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx + DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+    "yoy_2025_workbook": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx",
+    "yoy_2026_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+    "mom_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx (November) + DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx (December)",
     "mom_november_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+    "mom_december_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
     "product_workbook": "Product List 20260629 (2).xlsx",
     "market_workbook": "Market List.xlsx"
   },
   "methodology": {
     "volume_source": "Product-level Fcst Inc Cases",
     "row_filter": "Fcst Inc Cases > 0",
+    "fund_filter": [
+      "TDL PROMOTIONAL FUND"
+    ],
     "date_method": "Execution Start through Execution End, prorated by inclusive execution days per calendar month",
     "inventory_method": "Inventory build is positive and prorated from TLS Ship Start through Execution Start, inclusive; inventory burn is the same volume negative and prorated from Execution Start through Execution End, inclusive; if TLS Ship Start is after Execution Start, the full build is assigned to the TLS Ship Start month",
     "year_status_filter": {
@@ -68,36 +71,26 @@
     ],
     "visible_banner_tabs": [
       "Amazon",
-      "Associated Grocers",
-      "Atlantic Grocers",
       "Canadian Tire",
-      "Chens",
-      "CJR Wholesale",
       "Colabor",
       "Costco",
       "Fed Coop",
       "Giant Tiger",
       "Loblaw",
       "London Drugs",
-      "Longos",
-      "McKesson",
-      "McMahon",
       "Metro Ontario",
       "Metro Quebec",
-      "Northwest Company",
       "PFG",
-      "Pratts Wholesale",
       "SDM",
       "Sobeys Quebec",
       "Sobeys ROC",
-      "Walmart",
-      "Western Wholesale"
+      "Walmart"
     ],
     "market_mapping": "Retailer/customer names are mapped from Market List.xlsx",
     "market_overrides": {
       "CG-LCL": "Loblaw"
     },
-    "mom_comparison": "November pull versus the October pull previously in the site; the same product, market, status, date, and display-conversion methodology applies",
+    "mom_comparison": "December pull versus the November pull previously in the site; the same product, market, status, date, and display-conversion methodology applies",
     "site_excluded_banners": [
       "Canada"
     ],
@@ -133,24 +126,27 @@
   },
   "comparisons": {
     "yoy": {
-      "source_workbook": "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx + DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+      "source_workbook": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx + DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
       "source_workbooks": [
-        "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx",
-        "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx"
+        "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx",
+        "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx"
       ],
       "periods": [
         {
-          "source_workbook": "DR 2025 - 2026-11-13 (EXCEXP_TLS_000JM9O1H).xlsx",
+          "source_workbook": "DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx",
           "sheet": "Rebates",
           "label": "2025",
           "actual_year": 2025,
           "status_filter": [
             "Closed",
             "Committed"
+          ],
+          "fund_filter": [
+            "TDL PROMOTIONAL FUND"
           ]
         },
         {
-          "source_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+          "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
           "sheet": "Rebates",
           "label": "2026",
           "actual_year": 2026,
@@ -158,6 +154,9 @@
             "Closed",
             "Committed",
             "Planned"
+          ],
+          "fund_filter": [
+            "TDL PROMOTIONAL FUND"
           ]
         }
       ],
@@ -173,57 +172,46 @@
         "pct_stat": "YoY %",
         "legend": "Grey = 2025 | Bold = 2026 | Full Year delta includes %"
       },
-      "source_rows_read": 8573,
-      "included_source_month_rows": 9716,
-      "included_source_rows": 6223,
-      "excluded_rows": 2350,
+      "source_rows_read": 8592,
+      "included_source_month_rows": 9687,
+      "included_source_rows": 6197,
+      "excluded_rows": 2395,
       "display_products_reviewed": 76,
       "display_products_converted": 76,
       "unconverted_display_products": 0,
-      "detail_rows": 19575,
-      "inventory_detail_rows": 35751,
-      "inventory_source_rows": 6223,
+      "detail_rows": 19517,
+      "inventory_detail_rows": 35623,
+      "inventory_source_rows": 6197,
       "inventory_missing_ship_start_rows": 0,
       "inventory_ship_after_execution_rows": 11,
       "mode_totals": {
         "blended": {
-          "fy25": 1491225,
-          "fy26": 1394655,
-          "base_total": 1491225,
-          "comparison_total": 1394655,
-          "delta": -96570,
-          "delta_pct": -6.5,
+          "fy25": 1491295,
+          "fy26": 1382513,
+          "base_total": 1491295,
+          "comparison_total": 1382513,
+          "delta": -108782,
+          "delta_pct": -7.3,
           "banners": 31
         },
         "separate": {
-          "fy25": 1171192,
-          "fy26": 1104575,
-          "base_total": 1171192,
-          "comparison_total": 1104575,
-          "delta": -66617,
-          "delta_pct": -5.7,
+          "fy25": 1171262,
+          "fy26": 1089939,
+          "base_total": 1171262,
+          "comparison_total": 1089939,
+          "delta": -81323,
+          "delta_pct": -6.9,
           "banners": 31
         }
       }
     },
     "mom": {
-      "source_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx + DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+      "source_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx + DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
       "source_workbooks": [
-        "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx",
-        "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx"
+        "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+        "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx"
       ],
       "periods": [
-        {
-          "source_workbook": "DR 2026 - 2026-10-02 (EXCEXP_TLS_000JJKSJR).xlsx",
-          "sheet": "Rebates",
-          "label": "October",
-          "actual_year": 2026,
-          "status_filter": [
-            "Closed",
-            "Committed",
-            "Planned"
-          ]
-        },
         {
           "source_workbook": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
           "sheet": "Rebates",
@@ -233,89 +221,106 @@
             "Closed",
             "Committed",
             "Planned"
+          ],
+          "fund_filter": [
+            "TDL PROMOTIONAL FUND"
+          ]
+        },
+        {
+          "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+          "sheet": "Rebates",
+          "label": "December",
+          "actual_year": 2026,
+          "status_filter": [
+            "Closed",
+            "Committed",
+            "Planned"
+          ],
+          "fund_filter": [
+            "TDL PROMOTIONAL FUND"
           ]
         }
       ],
       "period_labels": {
-        "base": "October",
-        "comparison": "November",
-        "base_short": "October",
-        "comparison_short": "November",
-        "base_stat": "October Cases",
-        "comparison_stat": "November Cases",
+        "base": "November",
+        "comparison": "December",
+        "base_short": "November",
+        "comparison_short": "December",
+        "base_stat": "November Cases",
+        "comparison_stat": "December Cases",
         "delta": "Change",
         "delta_stat": "MoM Change Cases",
         "pct_stat": "MoM %",
-        "legend": "Grey = October pull | Bold = November pull | Full Year change includes %"
+        "legend": "Grey = November pull | Bold = December pull | Full Year change includes %"
       },
-      "source_rows_read": 7787,
-      "included_source_month_rows": 8821,
-      "included_source_rows": 5774,
-      "excluded_rows": 2013,
-      "display_products_reviewed": 58,
-      "display_products_converted": 58,
+      "source_rows_read": 7856,
+      "included_source_month_rows": 8811,
+      "included_source_rows": 5785,
+      "excluded_rows": 2071,
+      "display_products_reviewed": 59,
+      "display_products_converted": 59,
       "unconverted_display_products": 0,
-      "detail_rows": 17741,
-      "inventory_detail_rows": 32898,
-      "inventory_source_rows": 5774,
+      "detail_rows": 17722,
+      "inventory_detail_rows": 32886,
+      "inventory_source_rows": 5785,
       "inventory_missing_ship_start_rows": 0,
-      "inventory_ship_after_execution_rows": 3,
+      "inventory_ship_after_execution_rows": 4,
       "mode_totals": {
         "blended": {
-          "fy25": 1394725,
-          "fy26": 1394655,
-          "base_total": 1394725,
-          "comparison_total": 1394655,
-          "delta": -70,
-          "delta_pct": -0.0,
+          "fy25": 1394655,
+          "fy26": 1382513,
+          "base_total": 1394655,
+          "comparison_total": 1382513,
+          "delta": -12142,
+          "delta_pct": -0.9,
           "banners": 29
         },
         "separate": {
-          "fy25": 1099579,
-          "fy26": 1104575,
-          "base_total": 1099579,
-          "comparison_total": 1104575,
-          "delta": 4996,
-          "delta_pct": 0.5,
+          "fy25": 1104575,
+          "fy26": 1089939,
+          "base_total": 1104575,
+          "comparison_total": 1089939,
+          "delta": -14636,
+          "delta_pct": -1.3,
           "banners": 29
         }
       }
     }
   },
-  "source_rows_read": 8573,
+  "source_rows_read": 8592,
   "data_modes": {
     "blended": "Blend DRPs/displays into regular-case equivalents",
     "separate": "Keep DRPs/displays separate and count each display as 1 case"
   },
-  "included_source_month_rows": 9716,
-  "included_source_rows": 6223,
-  "excluded_rows": 2350,
+  "included_source_month_rows": 9687,
+  "included_source_rows": 6197,
+  "excluded_rows": 2395,
   "display_products_reviewed": 76,
   "display_products_converted": 76,
   "unconverted_display_products": 0,
-  "detail_rows": 19575,
+  "detail_rows": 19517,
   "mode_totals": {
     "blended": {
-      "fy25": 1491225,
-      "fy26": 1394655,
-      "base_total": 1491225,
-      "comparison_total": 1394655,
-      "delta": -96570,
-      "delta_pct": -6.5,
+      "fy25": 1491295,
+      "fy26": 1382513,
+      "base_total": 1491295,
+      "comparison_total": 1382513,
+      "delta": -108782,
+      "delta_pct": -7.3,
       "banners": 31
     },
     "separate": {
-      "fy25": 1171192,
-      "fy26": 1104575,
-      "base_total": 1171192,
-      "comparison_total": 1104575,
-      "delta": -66617,
-      "delta_pct": -5.7,
+      "fy25": 1171262,
+      "fy26": 1089939,
+      "base_total": 1171262,
+      "comparison_total": 1089939,
+      "delta": -81323,
+      "delta_pct": -6.9,
       "banners": 31
     }
   },
-  "total_cases_2025": 1491225,
-  "total_cases_2026": 1394655,
-  "delta_cases": -96570,
-  "delta_pct": -6.5
+  "total_cases_2025": 1491295,
+  "total_cases_2026": 1382513,
+  "delta_cases": -108782,
+  "delta_pct": -7.3
 }

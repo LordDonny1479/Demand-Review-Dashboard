@@ -4,8 +4,8 @@ import fs from "node:fs";
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const datasets = [read("public/data/promo-dashboard-data.json"), read("public/data/promo-dashboard-data-2027.json")];
 const expected = {
-  2026: { yoy: { blended: [1491225, 1394655], separate: [1171192, 1104575] }, mom: { blended: [1394725, 1394655], separate: [1099579, 1104575] } },
-  2027: { yoy: { blended: [1394655, 1343655], separate: [1104575, 1044600] }, mom: { blended: [1323593, 1343655], separate: [1066295, 1044600] } },
+  2026: { yoy: { blended: [1491295, 1382513], separate: [1171262, 1089939] }, mom: { blended: [1394655, 1382513], separate: [1104575, 1089939] } },
+  2027: { yoy: { blended: [1382513, 1395483], separate: [1089939, 1072952] }, mom: { blended: [1343655, 1395483], separate: [1044600, 1072952] } },
 };
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const key = (...parts) => parts.join("\u001f");
@@ -63,8 +63,9 @@ function verifyPromoParents(data, inventory = false) {
 for (const { META, MONTHS, RAW } of datasets) {
   const year = META.dashboard_year;
   assert.deepEqual(MONTHS, months);
-  assert.equal(META.refresh_month, "November");
-  assert.equal(META.refresh_date, "2026-11-13");
+  assert.equal(META.refresh_month, "December");
+  assert.equal(META.refresh_date, "2026-12-02");
+  assert.deepEqual(META.methodology.fund_filter, ["TDL PROMOTIONAL FUND"]);
   assert.equal(META.methodology.volume_source, "Product-level Fcst Inc Cases");
   assert.equal(META.unconverted_display_products, 0);
   assert.deepEqual(META.methodology.market_overrides, { "CG-LCL": "Loblaw" });
@@ -122,11 +123,11 @@ for (const { META, MONTHS, RAW } of datasets) {
 }
 
 const [current, next] = datasets;
-assert.equal(current.RAW.comparisons.mom.period_labels.base, "October");
-assert.equal(current.RAW.comparisons.mom.period_labels.comparison, "November");
+assert.equal(current.RAW.comparisons.mom.period_labels.base, "November");
+assert.equal(current.RAW.comparisons.mom.period_labels.comparison, "December");
 assert.equal(next.RAW.comparisons.mom.available, true);
-assert.equal(next.RAW.comparisons.mom.period_labels.base, "Nov 9");
-assert.equal(next.RAW.comparisons.mom.period_labels.comparison, "Nov 13");
+assert.equal(next.RAW.comparisons.mom.period_labels.base, "November");
+assert.equal(next.RAW.comparisons.mom.period_labels.comparison, "December");
 for (const mode of ["blended", "separate"]) {
   const a = current.RAW.comparisons.yoy.modes[mode];
   const b = next.RAW.comparisons.yoy.modes[mode];
@@ -150,12 +151,16 @@ for (const mode of ["blended", "separate"]) {
     assert.equal(row.fy26, baseline.fy25);
   }
 }
-const loadedRows = next.RAW.comparisons.yoy.modes.blended.promo_rows.filter((r) => r.promo_id === "000JKE4R6" && r.mpg === "Loaded Soups 12/540ml");
+// This promo is absent from the December pull; its November volume remains only in MoM's baseline.
+const loadedRows = next.RAW.comparisons.mom.modes.blended.promo_rows.filter((r) => r.promo_id === "000JKE4R6" && r.mpg === "Loaded Soups 12/540ml");
 assert.equal(loadedRows.length, 1);
-assert.equal(loadedRows[0].fy26, 1824);
-assert.equal(loadedRows[0].m26[0], 1824);
-const loadedSeparate = next.RAW.comparisons.yoy.modes.separate.promo_rows.find((r) => r.promo_id === "000JKE4R6" && r.mpg === "Loaded Soups 288/540ml");
-assert.equal(loadedSeparate.fy26, 76);
+assert.equal(loadedRows[0].fy25, 1824);
+assert.equal(loadedRows[0].m25[0], 1824);
+assert.equal(loadedRows[0].fy26, 0);
+assert.ok(!next.RAW.comparisons.yoy.modes.blended.promo_rows.some((r) => r.promo_id === "000JKE4R6"));
+const loadedSeparate = next.RAW.comparisons.mom.modes.separate.promo_rows.find((r) => r.promo_id === "000JKE4R6" && r.mpg === "Loaded Soups 288/540ml");
+assert.equal(loadedSeparate.fy25, 76);
+assert.equal(loadedSeparate.fy26, 0);
 assert.equal(loadedSeparate.product_group, "Soups and Hot Bowls Displays");
 
 const conversions = fs.readFileSync("data/display-conversion-audit.csv", "utf8");

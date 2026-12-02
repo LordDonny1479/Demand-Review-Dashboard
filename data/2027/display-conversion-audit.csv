@@ -1,5 +1,6 @@
 comparison_key,product_id,product,blended_product_group,blended_mpg,separate_product_group,separate_mpg,cases_per_display,converted,conversion_note
 mom,6320917215,TDL GRANOLA BAR BC/DC/SC DISP 56/5 EA,Granola,Granola Bar 12/5/30g,Granola Displays,Granola Bar 56/5ea,4.666667,yes,Display pack 56/5EA converted to regular case pack 12/5EA
+mom,TDGB-56/5,GRANOLA BAR 56/5EA,Granola,Granola Bar 12/5/30g,Granola Displays,Granola Bar 56/5ea,4.666667,yes,Display pack 56/5EA converted to regular case pack 12/5EA
 mom,6320920672,TDL ORG/CANDY HOT CHOC DISPLAY 36/500 GR,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 36/500g,1.5,yes,Mixed DRP split: 18 candy cane hot chocolate units / regular case pack 12 = 1.5 cases
 mom,6320924585,TDL ORG/CANDY HOT CHOC 1/2 DRP 240/500 G,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 240/500g,10.0,yes,Mixed DRP split: 120 candy cane hot chocolate units / regular case pack 12 = 10 cases
 mom,6320912137,TDL ORIGINAL HOT CHOC DISPLAY 36/500 GR,Hot Chocolate,HB Hot Chocolate 12/500g,Hot Chocolate Displays,HB Hot Chocolate 36/500g,3.0,yes,Display pack 36/500G converted to regular case pack 12/500G
@@ -18,6 +19,7 @@ mom,6320923706,TDL COFFEE FINE GRIND 1/2 DRP 126/875 GR,Roast & Ground,R&G Large
 mom,6320923707,TDL COFFEE FINE/DARK 1/2 DRP 126/1 EA,Roast & Ground,R&G Large Can 6/930g,Roast & Ground Displays,R&G Large Can 126/930g,21.0,yes,Display pack 126/930G converted to regular case pack 6/930G
 mom,6320912138,TDL ORIGINAL COFFEE DISPLAY 48/300 GR,Roast & Ground,R&G Small Bag 6/300g,Roast & Ground Displays,R&G Small Bag 48/300g,8.0,yes,Display pack 48/300G converted to regular case pack 6/300G
 mom,6320912139,TDL ORG/DR COFFEE DISPLAY 48/300 GR,Roast & Ground,R&G Small Bag 6/300g,Roast & Ground Displays,R&G Small Bag 48/300g,8.0,yes,Display pack 48/300G converted to regular case pack 6/300G
+mom,TDRGSB-48/300,R&G SMALL BAG 48/300GR,Roast & Ground,R&G Small Bag 6/300g,Roast & Ground Displays,R&G Small Bag 48/300g,8.0,yes,Display pack 48/300G converted to regular case pack 6/300G
 mom,TDPS-240/473,SAUCES 240/473 ML,Sauces,Sauces 6/473ml,Sauces Displays,Sauces 240/473ml,40.0,yes,Display pack 240/473ML converted to regular case pack 6/473ML
 mom,6320912129,TDL ORIGINAL KCUP SS 1/2 DRP 145/30 CT,Single Serve,SS KComp 4/30ct,Single Serve Displays,SS KComp 145/30ct,36.25,yes,Display pack 145/30CT converted to regular case pack 4/30CT
 mom,6320912130,TDL ORG/DR KCUP SS 1/2 DRP 145/30 CT,Single Serve,SS KComp 4/30ct,Single Serve Displays,SS KComp 145/30ct,36.25,yes,Display pack 145/30CT converted to regular case pack 4/30CT
@@ -43,6 +45,7 @@ mom,6320924394,TDL HOT CHOC/FVC 1/2 DRP 150/1 EA,Sweet & Creamy,HB Cappuccino 6/
 mom,6320925415,TDL ICECOF SYRUP CAP/MOCHA DISP 32/470ML,Syrups,Syrups 12/470ml,Syrups Displays,Syrups 32/470ml,2.666667,yes,Display pack 32/470ML converted to regular case pack 12/470ML
 yoy,TDSHSP-576/284,SOUPS 576/284ML,Condensed Soup,Soups 24/284ml,Condensed Soup Displays,Soups 576/284ml,24.0,yes,Display pack 576/284ML converted to regular case pack 24/284ML
 yoy,6320917215,TDL GRANOLA BAR BC/DC/SC DISP 56/5 EA,Granola,Granola Bar 12/5/30g,Granola Displays,Granola Bar 56/5ea,4.666667,yes,Display pack 56/5EA converted to regular case pack 12/5EA
+yoy,TDGB-56/5,GRANOLA BAR 56/5EA,Granola,Granola Bar 12/5/30g,Granola Displays,Granola Bar 56/5ea,4.666667,yes,Display pack 56/5EA converted to regular case pack 12/5EA
 yoy,6320920672,TDL ORG/CANDY HOT CHOC DISPLAY 36/500 GR,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 36/500g,1.5,yes,Mixed DRP split: 18 candy cane hot chocolate units / regular case pack 12 = 1.5 cases
 yoy,6320924585,TDL ORG/CANDY HOT CHOC 1/2 DRP 240/500 G,Hot Chocolate,HB Hot Chocolate 12/450g,Hot Chocolate Displays,HB Hot Chocolate 240/500g,10.0,yes,Mixed DRP split: 120 candy cane hot chocolate units / regular case pack 12 = 10 cases
 yoy,6320912137,TDL ORIGINAL HOT CHOC DISPLAY 36/500 GR,Hot Chocolate,HB Hot Chocolate 12/500g,Hot Chocolate Displays,HB Hot Chocolate 36/500g,3.0,yes,Display pack 36/500G converted to regular case pack 12/500G
@@ -92,7 +95,6 @@ yoy,6320926000,TDL PKS/ORG KCUP DISPLAY 48/12CT,Single Serve,SS KComp 6/12ct,Sin
 yoy,6320926021,TDL PKS/ORG/DEC SS 1/2 DRP 240/12CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 240/1ea,40.0,yes,Display pack 240/12CT converted to regular case pack 6/12CT
 yoy,6320926022,TDL GBR/ORG12CT/FVC10CT SS 1/2 DRP 240CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 240/1ea,40.0,yes,Display pack 240/12CT converted to regular case pack 6/12CT
 yoy,TDSSKC-48/12,SS KCOMP 48/12CT,Single Serve,SS KComp 6/12ct,Single Serve Displays,SS KComp 48/12ct,8.0,yes,Display pack 48/12CT converted to regular case pack 6/12CT
-yoy,TDSHLS-288/540,LOADED SOUPS 288/540ML,Soups and Hot Bowls,Loaded Soups 12/540ml,Soups and Hot Bowls Displays,Loaded Soups 288/540ml,24.0,yes,Mixed DRP split: 288 loaded soup units / regular case pack 12 = 24 cases
 yoy,6320913827,TDL CN/COB/CR SOUP 1/2 DRP 192/540 ML,Soups and Hot Bowls,Soups 12/540ml,Soups and Hot Bowls Displays,Soups 192/540ml,16.0,yes,Display pack 192/540ML converted to regular case pack 12/540ML
 yoy,6320917474,TDL COB/CN/CR/PB SOUP 1/2 DRP 288/540 ML,Soups and Hot Bowls,Soups 12/540ml,Soups and Hot Bowls Displays,Soups 288/540ml,24.0,yes,Display pack 288/540ML converted to regular case pack 12/540ML
 yoy,6320923630,TDL COB/CN/IW SOUP 1/2 DRP 288/540 ML,Soups and Hot Bowls,Soups 12/540ml,Soups and Hot Bowls Displays,Soups 288/540ml,24.0,yes,Display pack 288/540ML converted to regular case pack 12/540ML

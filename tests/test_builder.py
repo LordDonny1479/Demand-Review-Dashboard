@@ -4,6 +4,7 @@ import unittest
 from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
+from types import SimpleNamespace
 
 spec = importlib.util.spec_from_file_location("builder", Path(__file__).resolve().parents[1] / "scripts/build_dashboard_data.py")
 b = importlib.util.module_from_spec(spec)
@@ -19,11 +20,12 @@ class Sheet:
 
 
 class Book:
-    def __init__(self, sheet):
+    def __init__(self, sheet, report_year="2027", report_date=datetime(2026, 12, 2)):
         self.sheet = sheet
+        self.criteria = {"A14": SimpleNamespace(value=report_year), "A3": SimpleNamespace(value=report_date)}
 
     def __getitem__(self, name):
-        return self.sheet
+        return self.criteria if name == "Criteria" else self.sheet
 
     def close(self):
         pass
@@ -34,15 +36,37 @@ class BuilderTests(unittest.TestCase):
         mom = b.COMPARISON_CONFIGS_BY_YEAR[2027]["mom"]
         self.assertEqual([s["actual_year"] for s in mom["sheets"]], [2027, 2027])
         self.assertEqual([s["period_key"] for s in mom["sheets"]], ["base", "comparison"])
-        self.assertEqual(mom["sheets"][0]["workbook"], b.PREVIOUS_2027_XLSX)
-        self.assertEqual(mom["sheets"][1]["workbook"], b.NOVEMBER_2027_XLSX)
-        self.assertNotEqual(b.PREVIOUS_2027_XLSX, b.NOVEMBER_2027_XLSX)
-        self.assertEqual(mom["period_labels"]["base"], "Nov 9")
-        self.assertEqual(mom["period_labels"]["comparison"], "Nov 13")
+        self.assertEqual(mom["sheets"][0]["workbook"], b.NOVEMBER_2027_XLSX)
+        self.assertEqual(mom["sheets"][1]["workbook"], b.DECEMBER_2027_XLSX)
+        self.assertNotEqual(b.NOVEMBER_2027_XLSX, b.DECEMBER_2027_XLSX)
+        for configs in b.COMPARISON_CONFIGS_BY_YEAR.values():
+            self.assertEqual(configs["mom"]["period_labels"]["base"], "November")
+            self.assertEqual(configs["mom"]["period_labels"]["comparison"], "December")
 
-    def parse(self, headers, row):
+    def parse(self, headers, row, **config):
         with patch.object(b, "load_workbook", return_value=Book(Sheet(headers, row))):
-            return b.raw_demand_rows({}, {}, [{"workbook": Path("test.xlsx"), "name": "Rebates", "actual_year": 2027, "period_key": "comparison", "label": "2027"}])[0]
+            return b.raw_demand_rows({}, {}, [{"workbook": Path("test.xlsx"), "name": "Rebates", "actual_year": 2027, "period_key": "comparison", "label": "2027", **config}])[0]
+
+    def test_all_funds_report_keeps_promo_volume_only(self):
+        headers = ["Market", "Execution Start", "Execution End", "TLS Ship Start", "Description", "Promo ID", "Approval Status", "Promo Status", "Product ID", "Product", "Promotion Type", "Fcst Base Cases", "Fcst Inc Cases", "Fcst Total Cases", "Fund Name"]
+        source = ["NA-FED CO-OP", datetime(2027, 1, 1), datetime(2027, 1, 4), datetime(2027, 1, 1), "Soup", "PROMO", "Approved", "Committed", "TDSHLS-288/540", "LOADED SOUPS 288/540ML", "TPR/ISF", 0, 76, 76, "TDL PROMOTIONAL FUND"]
+        promo = self.parse(headers, source, allowed_funds=b.PROMO_FUNDS, report_date=b.REFRESH_DATE)
+        nonpromo = copy.deepcopy(promo)
+        nonpromo.update(fund_name="TD02 TDL NON-DISCRETIONARY", source_row=8)
+        result = b.transform_comparison("yoy", b.COMPARISON_CONFIGS_BY_YEAR[2027]["yoy"], [promo, nonpromo], {}, {"NA-FED CO-OP": "Fed Coop"})
+        self.assertEqual(result["excluded_rows"][0]["reason"], "Fund outside dashboard methodology")
+        self.assertEqual(result["excluded_rows"][0]["fund_name"], nonpromo["fund_name"])
+        blended = [r for r in result["detail_rows"] if r["data_mode"] == "blended"]
+        self.assertAlmostEqual(sum(r["month_cases"] for r in blended), 1824)
+        self.assertTrue(all(r["source_row"] == 7 for r in result["detail_rows"] + result["inventory_detail_rows"]))
+        with self.assertRaisesRegex(ValueError, "Fund Name"):
+            self.parse(headers[:-1], source[:-1], allowed_funds=b.PROMO_FUNDS)
+
+    def test_rejects_wrong_source_year_or_pull_date(self):
+        config = [{"workbook": Path("test.xlsx"), "name": "Rebates", "actual_year": 2027, "period_key": "comparison", "label": "2027", "report_date": b.REFRESH_DATE}]
+        for book in (Book(Sheet([], []), report_year="2026"), Book(Sheet([], []), report_date=datetime(2026, 11, 13))):
+            with patch.object(b, "load_workbook", return_value=book), self.assertRaisesRegex(ValueError, "report year/date"):
+                b.raw_demand_rows({}, {}, config)
 
     def test_reordered_columns_and_distinct_sales_metric(self):
         headers = ["Market", "Execution Start", "Execution End", "TLS Ship End", "Promo ID", "TLS Ship Start", "Description", "Approval Status", "Promo Status", "Product ID", "Product", "Promotion Type", "Fcst Base Cases", "Fcst Inc Cases", "Fcst Total Cases", "Fcst Inc"]
