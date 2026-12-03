@@ -1,0 +1,52 @@
+{
+  "refresh_date": "2026-12-03",
+  "sources": [
+    {
+      "file": "DR 2025 - 2026-12-03 (EXCEXP_TLS_000JN3HCY).xlsx",
+      "sha256": "b3c13866c72836a77713cc30bb74dc9ac9c662231d890874e6d05eb8868eb1c6",
+      "origin": "Outlook: [External] Demand Review Dashboard 2025, TLSProduction@telusagcg.com, received 2026-12-03T07:58:39Z; attachment EXCEXP_TLS_000JN3HCY_ExcelExport.xlsx",
+      "role": "Current 2025 YoY source",
+      "report_year": 2025,
+      "report_date": "2026-12-03",
+      "fund_scope": "TDL PROMOTIONAL FUND"
+    },
+    {
+      "file": "DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx",
+      "sha256": "9febf714866b91e7da6fb2cfa15e1d03a95d25163937d074259baca9fc8fcffb",
+      "origin": "Outlook: [External] Demand Review Dashboard 2026, TLSProduction@telusagcg.com, received 2026-12-03T07:58:53Z; attachment EXCEXP_TLS_000JN3HCO_ExcelExport.xlsx",
+      "role": "Current 2026 forecast in both dashboards",
+      "report_year": 2026,
+      "report_date": "2026-12-03",
+      "fund_scope": "TDL PROMOTIONAL FUND"
+    },
+    {
+      "file": "DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
+      "sha256": "1360f89f64e7b6ac4c152d4ef95efb262f86427b71fbf18c38164d13523ee8e9",
+      "origin": "Downloads/2027promo pull 12-3.xlsx, report run date 2026-12-03",
+      "role": "Current 2027 forecast for YoY and MoM",
+      "report_year": 2027,
+      "report_date": "2026-12-03",
+      "fund_scope": "TDL PROMOTIONAL FUND"
+    },
+    {
+      "file": "DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx",
+      "sha256": "6db95d3d833e6be731bbe012f44af696c478797168ce5662f93af7a4b67ba2fc",
+      "origin": "Previously published November 13 pull, unchanged",
+      "role": "Frozen 2026 MoM baseline"
+    },
+    {
+      "file": "DR 2027 - 2026-11-13 (ExcelExport0).xlsx",
+      "sha256": "3faf06d644fa935361a4209a3abb219a58dd8a33c3b4a5254bcde520119c1316",
+      "origin": "Previously published November 13 pull, unchanged",
+      "role": "Frozen 2027 MoM baseline"
+    }
+  ],
+  "decisions": [
+    "Keep the last-month November 13 MoM baselines unchanged for both dashboards; do not roll them to December 2.",
+    "All current YoY periods and current MoM periods use December 3 reports only.",
+    "Retain only TDL PROMOTIONAL FUND. All three new reports are already scoped to that fund.",
+    "Keep the exclusion of promo 000JLNZBT while retaining other Jean Coutu promos.",
+    "Preserve all approved product, retailer, display conversion, status, inclusive-day proration, visibility and inventory methodology.",
+    "The separate 2027 Total Forecast comparison and its innovation mappings are unchanged; the supplied reports are promo sources only."
+  ]
+}

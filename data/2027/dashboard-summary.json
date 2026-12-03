@@ -1,15 +1,15 @@
 {
   "dashboard_year": 2027,
   "refresh_month": "December",
-  "refresh_date": "2026-12-02",
+  "refresh_date": "2026-12-03",
   "generated_from": {
-    "demand_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx + DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
-    "yoy_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx + DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
-    "yoy_2026_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
-    "yoy_2027_workbook": "DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
-    "mom_workbook": "DR 2027 - 2026-11-13 (ExcelExport0).xlsx (November) + DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx (December)",
+    "demand_workbook": "DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx + DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
+    "yoy_workbook": "DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx + DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
+    "yoy_2026_workbook": "DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx",
+    "yoy_2027_workbook": "DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
+    "mom_workbook": "DR 2027 - 2026-11-13 (ExcelExport0).xlsx (November) + DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx (December)",
     "mom_november_workbook": "DR 2027 - 2026-11-13 (ExcelExport0).xlsx",
-    "mom_december_workbook": "DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
+    "mom_december_workbook": "DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
     "product_workbook": "Product List 20260629 (2).xlsx",
     "market_workbook": "Market List.xlsx"
   },
@@ -71,23 +71,32 @@
     "visible_banner_tabs": [
       "Amazon",
       "Associated Grocers",
+      "Atlantic Grocers",
       "Canadian Tire",
       "Chens",
       "CJR Wholesale",
+      "Cold Star Solutions",
       "Costco",
       "Fed Coop",
       "Giant Tiger",
+      "Home Hardware",
       "Jean Coutu",
       "Loblaw",
+      "London Drugs",
       "Longos",
+      "McKesson",
+      "McMahon",
       "Metro Ontario",
       "Metro Quebec",
+      "Northwest Company",
       "PFG",
+      "Pipers",
       "Pratts Wholesale",
       "SDM",
       "Sobeys Quebec",
       "Sobeys ROC",
-      "Walmart"
+      "Walmart",
+      "Western Wholesale"
     ],
     "market_mapping": "Retailer/customer names are mapped from Market List.xlsx",
     "market_overrides": {
@@ -129,14 +138,14 @@
   },
   "comparisons": {
     "yoy": {
-      "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx + DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
+      "source_workbook": "DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx + DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
       "source_workbooks": [
-        "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
-        "DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx"
+        "DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx",
+        "DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx"
       ],
       "periods": [
         {
-          "source_workbook": "DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx",
+          "source_workbook": "DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx",
           "sheet": "Rebates",
           "label": "2026",
           "actual_year": 2026,
@@ -150,7 +159,7 @@
           ]
         },
         {
-          "source_workbook": "DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
+          "source_workbook": "DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
           "sheet": "Rebates",
           "label": "2027",
           "actual_year": 2027,
@@ -176,44 +185,44 @@
         "pct_stat": "YoY %",
         "legend": "Grey = 2026 | Bold = 2027 | Full Year delta includes %"
       },
-      "source_rows_read": 8937,
-      "included_source_month_rows": 9001,
-      "included_source_rows": 5980,
-      "excluded_rows": 2957,
+      "source_rows_read": 7739,
+      "included_source_month_rows": 9012,
+      "included_source_rows": 6012,
+      "excluded_rows": 1727,
       "display_products_reviewed": 61,
       "display_products_converted": 61,
       "unconverted_display_products": 0,
-      "detail_rows": 18092,
-      "inventory_detail_rows": 34267,
-      "inventory_source_rows": 5980,
+      "detail_rows": 18114,
+      "inventory_detail_rows": 34359,
+      "inventory_source_rows": 6012,
       "inventory_missing_ship_start_rows": 0,
       "inventory_ship_after_execution_rows": 22,
       "mode_totals": {
         "blended": {
-          "fy25": 1382513,
-          "fy26": 1395483,
-          "base_total": 1382513,
-          "comparison_total": 1395483,
-          "delta": 12970,
-          "delta_pct": 0.9,
+          "fy25": 1366173,
+          "fy26": 1396093,
+          "base_total": 1366173,
+          "comparison_total": 1396093,
+          "delta": 29920,
+          "delta_pct": 2.2,
           "banners": 29
         },
         "separate": {
-          "fy25": 1089939,
-          "fy26": 1072952,
-          "base_total": 1089939,
-          "comparison_total": 1072952,
-          "delta": -16987,
-          "delta_pct": -1.6,
+          "fy25": 1073599,
+          "fy26": 1073562,
+          "base_total": 1073599,
+          "comparison_total": 1073562,
+          "delta": -37,
+          "delta_pct": -0.0,
           "banners": 29
         }
       }
     },
     "mom": {
-      "source_workbook": "DR 2027 - 2026-11-13 (ExcelExport0).xlsx + DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
+      "source_workbook": "DR 2027 - 2026-11-13 (ExcelExport0).xlsx + DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
       "source_workbooks": [
         "DR 2027 - 2026-11-13 (ExcelExport0).xlsx",
-        "DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx"
+        "DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx"
       ],
       "periods": [
         {
@@ -231,7 +240,7 @@
           ]
         },
         {
-          "source_workbook": "DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx",
+          "source_workbook": "DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx",
           "sheet": "Rebates",
           "label": "December",
           "actual_year": 2027,
@@ -257,74 +266,74 @@
         "pct_stat": "MoM %",
         "legend": "Grey = November pull | Bold = December pull | Full Year change includes %"
       },
-      "source_rows_read": 8272,
+      "source_rows_read": 7033,
       "included_source_month_rows": 8627,
-      "included_source_rows": 5740,
-      "excluded_rows": 2532,
+      "included_source_rows": 5741,
+      "excluded_rows": 1292,
       "display_products_reviewed": 44,
       "display_products_converted": 44,
       "unconverted_display_products": 0,
       "detail_rows": 17329,
-      "inventory_detail_rows": 33379,
-      "inventory_source_rows": 5740,
+      "inventory_detail_rows": 33381,
+      "inventory_source_rows": 5741,
       "inventory_missing_ship_start_rows": 0,
       "inventory_ship_after_execution_rows": 52,
       "mode_totals": {
         "blended": {
           "fy25": 1343655,
-          "fy26": 1395483,
+          "fy26": 1396093,
           "base_total": 1343655,
-          "comparison_total": 1395483,
-          "delta": 51828,
+          "comparison_total": 1396093,
+          "delta": 52438,
           "delta_pct": 3.9,
           "banners": 27
         },
         "separate": {
           "fy25": 1044600,
-          "fy26": 1072952,
+          "fy26": 1073562,
           "base_total": 1044600,
-          "comparison_total": 1072952,
-          "delta": 28352,
-          "delta_pct": 2.7,
+          "comparison_total": 1073562,
+          "delta": 28962,
+          "delta_pct": 2.8,
           "banners": 27
         }
       }
     }
   },
-  "source_rows_read": 8937,
+  "source_rows_read": 7739,
   "data_modes": {
     "blended": "Blend DRPs/displays into regular-case equivalents",
     "separate": "Keep DRPs/displays separate and count each display as 1 case"
   },
-  "included_source_month_rows": 9001,
-  "included_source_rows": 5980,
-  "excluded_rows": 2957,
+  "included_source_month_rows": 9012,
+  "included_source_rows": 6012,
+  "excluded_rows": 1727,
   "display_products_reviewed": 61,
   "display_products_converted": 61,
   "unconverted_display_products": 0,
-  "detail_rows": 18092,
+  "detail_rows": 18114,
   "mode_totals": {
     "blended": {
-      "fy25": 1382513,
-      "fy26": 1395483,
-      "base_total": 1382513,
-      "comparison_total": 1395483,
-      "delta": 12970,
-      "delta_pct": 0.9,
+      "fy25": 1366173,
+      "fy26": 1396093,
+      "base_total": 1366173,
+      "comparison_total": 1396093,
+      "delta": 29920,
+      "delta_pct": 2.2,
       "banners": 29
     },
     "separate": {
-      "fy25": 1089939,
-      "fy26": 1072952,
-      "base_total": 1089939,
-      "comparison_total": 1072952,
-      "delta": -16987,
-      "delta_pct": -1.6,
+      "fy25": 1073599,
+      "fy26": 1073562,
+      "base_total": 1073599,
+      "comparison_total": 1073562,
+      "delta": -37,
+      "delta_pct": -0.0,
       "banners": 29
     }
   },
-  "total_cases_2026": 1382513,
-  "total_cases_2027": 1395483,
-  "delta_cases": 12970,
-  "delta_pct": 0.9
+  "total_cases_2026": 1366173,
+  "total_cases_2027": 1396093,
+  "delta_cases": 29920,
+  "delta_pct": 2.2
 }

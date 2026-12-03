@@ -2,9 +2,9 @@
 
 Sites dashboard for reviewing Tim Hortons CPG promotional forecast incremental
 cases for two dashboard years. The 2026 dashboard compares 2026 against 2025
-and the December 2 pull against November 13. The 2027 dashboard compares the
+and the December 3 pull against November 13. The 2027 dashboard compares the
 latest 2027 pull against the latest 2026 pull; its MoM views also compare
-December 2 against the unchanged November 13 pull previously published in the site.
+December 3 against the unchanged November 13 pull previously published in the site.
 The top-right year selector switches between `/` (2026) and `/2027`.
 
 ## 2027 Total Forecast
@@ -67,9 +67,9 @@ volume table above it.
 
 Raw workbooks are stored in `data/raw`:
 
-- `DR 2025 - 2026-12-02 (EXCEXP_TLS_000JN1VVL).xlsx` from the December 2 scheduled Outlook report
-- `DR 2026 - 2026-12-02 (EXCEXP_TLS_000JN1VVB).xlsx` from the December 2 scheduled Outlook report, also used as the 2027 YoY baseline
-- `DR 2027 - 2026-12-02 (2027 promoexport 12-2).xlsx` from Downloads, including shipment dates, for the current 2027 pull
+- `DR 2025 - 2026-12-03 (EXCEXP_TLS_000JN3HCY).xlsx` from the December 3 scheduled Outlook report
+- `DR 2026 - 2026-12-03 (EXCEXP_TLS_000JN3HCO).xlsx` from the December 3 scheduled Outlook report, also used as the 2027 YoY baseline
+- `DR 2027 - 2026-12-03 (2027promo pull 12-3).xlsx` from Downloads, including shipment dates, for the current 2027 pull
 - `DR 2026 - 2026-11-13 (EXCEXP_TLS_000JM9O15).xlsx` preserved unchanged as the 2026 MoM baseline
 - `DR 2027 - 2026-11-13 (ExcelExport0).xlsx` preserved unchanged as the 2027 MoM baseline
 - `Product List 20260629 (2).xlsx`
@@ -84,13 +84,12 @@ inventory table and promo drilldown at the user's request. Other Jean Coutu prom
 remain included. The supplied raw workbooks are preserved unchanged; excluded rows
 and their reasons remain in the audit CSVs.
 
-`data/refresh-source-manifest-2026-12-02.json` records the original source hashes,
+`data/refresh-source-manifest-2026-12-03.json` records the original source hashes,
 email report names and receipt dates, and both frozen baseline hashes. It
 does not contain signed download links or email credentials.
 
-The December 2027 download is an all-funds report. Only rows whose `Fund Name`
-is `TDL PROMOTIONAL FUND` are included, preserving the prior promo-only scope.
-All 1,236 other-fund rows are explicitly accounted for in the excluded-row CSVs.
+Only rows whose `Fund Name` is `TDL PROMOTIONAL FUND` are included, preserving
+the prior promo-only scope. The December 3 reports are all promotional-fund-only.
 Current source Criteria dates/years and required fund columns are validated before
 building. Older archived workbooks are not used except the two approved MoM baselines.
 The separate 2027 Total Forecast data is unchanged by this promo refresh.
@@ -171,8 +170,8 @@ Existing conversion rules are unchanged.
 ```bash
 node tests/transform.test.js
 python -m unittest discover -s tests -p test_builder.py
-python scripts/audit_dashboard_refresh.py --year 2026 --before outputs/december-refresh-2026-12-02/dashboard-2026-before.json --prior-conversions outputs/december-refresh-2026-12-02/conversions-2026-before.csv --source-manifest data/refresh-source-manifest-2026-12-02.json --output data/refresh-audit-2026-12-02.json
-python scripts/audit_dashboard_refresh.py --year 2027 --before outputs/december-refresh-2026-12-02/dashboard-2027-before.json --current-2026 public/data/promo-dashboard-data.json --prior-conversions outputs/december-refresh-2026-12-02/conversions-2027-before.csv --source-manifest data/refresh-source-manifest-2026-12-02.json --output data/2027/refresh-audit-2026-12-02.json
+python scripts/audit_dashboard_refresh.py --year 2026 --before outputs/december-refresh-2026-12-03/dashboard-2026-before.json --before-comparison mom --before-period base --prior-conversions outputs/december-refresh-2026-12-03/conversions-2026-before.csv --source-manifest data/refresh-source-manifest-2026-12-03.json --output data/refresh-audit-2026-12-03.json
+python scripts/audit_dashboard_refresh.py --year 2027 --before outputs/december-refresh-2026-12-03/dashboard-2027-before.json --before-comparison mom --before-period base --current-2026 public/data/promo-dashboard-data.json --prior-conversions outputs/december-refresh-2026-12-03/conversions-2027-before.csv --source-manifest data/refresh-source-manifest-2026-12-03.json --output data/2027/refresh-audit-2026-12-03.json
 ```
 
 The audits independently reconcile source filters, quantities, conversion components,

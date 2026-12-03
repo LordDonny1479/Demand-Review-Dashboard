@@ -29,9 +29,9 @@
     "Keep Budget TLS innovation SKUs unassigned and include their cases in totals.",
     "Keep 100 GBR/ORG12CT/FVC10CT displays at 40 cases each in the pending MPG allocation section; include all 4000 cases in totals."
   ],
-  "promo_guard_updated": "2026-12-02: authorized December promo refresh only; Total Forecast payload and forecast sources unchanged",
+  "promo_guard_updated": "2026-12-03: authorized December promo refresh only; Total Forecast payload and forecast sources unchanged",
   "promo_payload_hashes": {
-    "promo-dashboard-data.json": "eb5b3309e119a02ed29a557ecf2676f539b35e205c400ebfe10d6f00a5e1154a",
-    "promo-dashboard-data-2027.json": "8be55c4213256a4f4433466657c0dadc4ff3bcb5efcee3907d7d86a3d4028776"
+    "promo-dashboard-data.json": "10b4cc930a7e59d9f3a916fad8c6bf72fb52c32b95873e3a4f3f2c7a0a9eea2e",
+    "promo-dashboard-data-2027.json": "67276156b7075d77ae355a58cbe72f944b32cd274cfba3d6d2f7c4f5106cedde"
   }
 }

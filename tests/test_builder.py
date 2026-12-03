@@ -20,7 +20,7 @@ class Sheet:
 
 
 class Book:
-    def __init__(self, sheet, report_year="2027", report_date=datetime(2026, 12, 2)):
+    def __init__(self, sheet, report_year="2027", report_date=datetime(2026, 12, 3)):
         self.sheet = sheet
         self.criteria = {"A14": SimpleNamespace(value=report_year), "A3": SimpleNamespace(value=report_date)}
 
